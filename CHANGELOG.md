@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-beta.2 (unreleased)
+
+- Standardize the English project name as LoRA Experiment Review and the Chinese name as LoRA 实验评审 in the docs and installed skill title.
+
 ## 0.3.0-beta.1 — prepared for public prerelease
 
 - Require key numerical conclusions to match the detailed comparison and its net change. Preserve both source values when conflicting counters lack enough evidence to identify the error.

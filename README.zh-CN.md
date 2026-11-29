@@ -1,4 +1,4 @@
-# 小梨猫 LoRA 实验评审
+# LoRA 实验评审
 
 [![打包与脚手架检查](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
 [![MIT 许可](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
