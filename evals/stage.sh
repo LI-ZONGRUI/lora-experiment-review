@@ -18,18 +18,25 @@ esac
 root=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
 case "$id" in
     0[1-3]) set -- "$root/examples/case-$id.md" ;;
+    08)
+        bundle="$root/evals/inputs/08"
+        [ -d "$bundle" ] && [ ! -L "$bundle" ] || fail '缺少 08 的材料目录，或目录为符号链接。'
+        set -- "$bundle/input.md" "$bundle/config-A.json" "$bundle/config-B.json" \
+            "$bundle/trainer_state-A.json" "$bundle/trainer_state-B.json" \
+            "$bundle/events.jsonl" "$bundle/eval.csv"
+        ;;
     0[4-9]|1[0-2]) set -- "$root/evals/inputs/$id".* ;;
     1[3-5]) set -- "$root/evals/holdout/inputs/$id".* ;;
     T0[1-8]) set -- ;;
     *) fail '未知案例编号。' ;;
 esac
 
-input=
-if [ "$#" -gt 0 ]; then
-    [ "$#" -eq 1 ] && [ -f "$1" ] && [ ! -L "$1" ] ||
-        fail "编号 $id 应有且仅有一个原始输入文件。"
-    input=$1
+if [ "$id" != 08 ] && [ "$#" -gt 1 ]; then
+    fail "编号 $id 匹配到多个原始输入文件。"
 fi
+for input do
+    [ -f "$input" ] && [ ! -L "$input" ] || fail "输入缺失或不是普通文件：$input"
+done
 
 skill="$root/skills/lora-experiment-review"
 if [ "$mode" = on ]; then
@@ -41,9 +48,12 @@ fi
 stage=$(mktemp -d /tmp/lora-review.XXXXXXXX)
 trap 'rm -rf "$stage"' 0
 trap 'exit 1' HUP INT TERM
-if [ -n "$input" ]; then
-    cp "$input" "$stage/input.${input##*.}"
-fi
+for input do
+    case "$id" in
+        08) cp "$input" "$stage/" ;;
+        *) cp "$input" "$stage/input.${input##*.}" ;;
+    esac
+done
 if [ "$mode" = on ]; then
     mkdir -p "$stage/.agents/skills"
     cp -R "$skill" "$stage/.agents/skills/"

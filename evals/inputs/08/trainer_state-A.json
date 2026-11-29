@@ -1,0 +1,17 @@
+{
+  "global_step": 3,
+  "log_history": [
+    {
+      "step": 1,
+      "learning_rate": 0.001
+    },
+    {
+      "step": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "step": 3,
+      "learning_rate": 0.001
+    }
+  ]
+}

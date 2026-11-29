@@ -71,3 +71,33 @@ UTF-8 JSONL，每个非空行一个对象。每行均须含 `schema_version:"0.2
 |把 A 两步的 supervised_tokens、loss_sum、loss_denominator 全改为 0|token_total=[0,4,4]，loss_micro=[null,1,null]；任务得分保持原值。|
 
 长日志的机器结果保留完整行与 src。给读者的摘要可以缩减展示，例如按绝对差从大到小列前 5 条，绝对差相同按上述 ID 顺序；缺失与不兼容另列总数和首个证据。所有计数、总分、分母与状态从完整对齐结果计算，注明展示条数与总数。
+
+## 可选扩展：逐目标位置和标签
+
+供未来实现。在任一 `step` 输入行可附加 `targets` 对象。旧输入和未启用扩展的输出仍按上文处理。下列键只在给出对象时必需。
+
+|键|类型及含义|
+|---|---|
+|`complete`|布尔值。true 表示这一实际更新的全部累积微批与数据并行分片中，每个参与 loss 的目标位置均已记录一次。部分采样填 false。|
+|`coord_basis`，`vocab`|各为非空字符串或 null。前者标识经核实的共同坐标约定（样本出现次数、分段和位置如何对应），后者标识 token ID 到词项的映射版本。无法核实时填 null。|
+|`positions`|数组；每条为 `[sample_id, occurrence, target_offset, label_id]`。sample_id 是稳定非空字符串；occurrence 是该样本在约定范围内第几次实际出现（从 1 起，双方有记录可配对）；target_offset 是该次样本内被预测目标的零基位置；label_id 为损失实际使用的非负整数词表 ID，缺失填 null。只列有非零监督权重的位置，src 继承本步记录。|
+
+在同一优化器步以三元键 `[sample_id, occurrence, target_offset]` 对齐。offset 指向目标 token，普通 causal shift 后应还原到目标在原样本的位置；packing 的物理槽、rank、微批号不能直接充当跨运行坐标。重复曝光需区分 occurrence。切分、分词或插删使坐标失去对应时，需有明确位置映射才能声明同一 coord_basis。
+
+扩展输出在对应的 `steps[]` 行增加 `target_diff`，双方均未提供扩展时省略。它含三个数组，各自无法验证时为 null：
+
+- `left` 和 `entered` 分别列 A 独有、B 独有的三元键，表示退出/进入**该步监督集合**。两侧均完整且 coord_basis 已知相等才求集合差。该差不能独自说明是掩码变化、换样本还是跨步移动。
+- `replaced` 仅列共同键上实际 label 改变的 `[sample_id, occurrence, target_offset, A_label_id, B_label_id]`。除两侧完整、坐标可比外，还须词表标识已知相同，所有共同键的 label 已知。每个数组按样本 ID 码点序、occurrence 数值、offset 数值排序。空数组表示已核实零处，null 表示无法给出完整清单。
+- 单行扩展内三元键重复报 `duplicate_key`（即使 label 相同）。若 `supervised_tokens` 已知，complete=true 时条目数必须等于它，complete=false 时不得超过它，否则报 `count_conflict`。均指向该输入行，在基础行校验通过后先查重复再查计数。未知监督数不触发计数冲突。
+
+手算向量（两条独立 step 输入的相关字段与该步预期增量；虚构的 A、B 均报告 2 个监督 token）：
+
+```json
+{
+  "A":{"complete":true,"coord_basis":"tile-pos@1","vocab":"tile-v@1","positions":[["t",1,1,40],["t",1,2,41]]},
+  "B":{"complete":true,"coord_basis":"tile-pos@1","vocab":"tile-v@1","positions":[["t",1,1,42],["t",1,3,41]]},
+  "target_diff":{"left":[["t",1,2]],"entered":[["t",1,3]],"replaced":[["t",1,1,40,42]]}
+}
+```
+
+仅把 B 的 complete 改为 false，三项均为 null。仅把 B 共同位置的 label 改为 null，left 与 entered 仍可核实，replaced 为 null。两组 token 都为 2 的判断均不因此改变。

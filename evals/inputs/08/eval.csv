@@ -1,0 +1,5 @@
+run,checkpoint_step,eval_set,decode,scorer,sample_id,prompt,reference,prediction,score
+A,3,seal-check@1,greedy,exact,E81,海线航笺用哪个印？,鹭,鹭,1
+A,3,seal-check@1,greedy,exact,E82,山线航笺用哪个印？,松,鹭,0
+B,42,seal-check@1,greedy,exact,E81,海线航笺用哪个印？,鹭,鹭,1
+B,42,seal-check@1,greedy,exact,E82,山线航笺用哪个印？,松,松,1

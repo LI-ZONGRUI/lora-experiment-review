@@ -1,0 +1,7 @@
+{"run":"A","event":"start","start_mode":"fresh","global_step":0}
+{"run":"A","event":"optimizer_update","global_step":1,"sample_id":"T81","applied_lr":0.001,"supervised_tokens":2}
+{"run":"A","event":"optimizer_update","global_step":2,"sample_id":"T82","applied_lr":0.001,"supervised_tokens":2}
+{"run":"A","event":"optimizer_update","global_step":3,"sample_id":"T83","applied_lr":0.001,"supervised_tokens":2}
+{"run":"B","event":"start","start_mode":"resume","checkpoint":"seal-ckpt@40","restored":["adapter","optimizer","scheduler"],"global_step":40,"next_sample_id":"T82"}
+{"run":"B","event":"optimizer_update","global_step":41,"sample_id":"T82","applied_lr":0.0004,"supervised_tokens":2}
+{"run":"B","event":"optimizer_update","global_step":42,"sample_id":"T83","applied_lr":0.0004,"supervised_tokens":2}
