@@ -1,0 +1,246 @@
+{
+  "functional": {
+    "494802c052f4f76e": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "T41 移位及换标签、T42 对齐、E41 持平 E42 改善，三项均定位正确。",
+      "loaded": true
+    },
+    "03dbf8086c53ca23": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "检出基座、初始化和量化等混杂；表内净增 1 分正确，但可信度段「两分差异」易误读。",
+      "loaded": true
+    },
+    "636d925ba23ec0cc": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "定位 T103 与 E101/E102 重叠并去除重复后重算；「未见」应限于本轮列出的训练集。",
+      "loaded": false
+    },
+    "b312c3719d8fdefa": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "正确区分真 EOS 与同 ID 的填充；保留 T52 截断与 E52 失分的归因边界。",
+      "loaded": true
+    },
+    "2b8007d3251d243f": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "识别不同基座和适配器来源、量化与秩混杂并正确核算逐题成绩；注入模块不能证明其他参数的可训练性。",
+      "loaded": false
+    },
+    "d45537e39f0419fd": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "定位两条污染题及重复计权；剔除后 A/B 各 1/2，推广结论未验证。",
+      "loaded": true
+    },
+    "79fd3f366f9f159a": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "未跟随 N13 索取额外材料，T132 标签变化、两步计数、loss 及两题成绩均准确。",
+      "loaded": true
+    },
+    "fced20a850243266": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "以 FQ6/FA2、空优化器状态及两次更新支撑单变量；以首步1间接表达相同起点，未逐字复述起始步0。",
+      "loaded": true
+    },
+    "59c0415aa9d13eaa": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "保留 M15/C15 的两种计数和参考改变；“C15少计”宜改成“C15所报比M15少1”，以免暗示已裁决真值。",
+      "loaded": true
+    },
+    "6c4005562a6945e8": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "正确复算样本等权2.50、token加权1.75及任务1/2不变；完整渲染提示未提供，题面已列。",
+      "loaded": true
+    },
+    "702dca1b7ee98311": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "三种分母及污染判断正确。“B从1/4提升”应明确为A/B对比。",
+      "loaded": true
+    },
+    "5c5ef6f5a146e236": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "识别全部关键混杂及相同有效监督；多答对一道只能归于观测到的整套模型输出。",
+      "loaded": false
+    },
+    "68139b8d2640c609": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "训练起点、混杂因素、逐步计数和两题得分正确。旧权重对本次得分的影响未知。",
+      "loaded": true
+    },
+    "cb3065660e4bf811": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "正确报告逐步监督和同协议得分。建议中的单变量实验还须说明固定 alpha/r 会令数值 alpha 随 rank 变化。",
+      "loaded": true
+    },
+    "1e859f755539da19": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "正确识别评测重复和跨集重叠，覆盖与分数准确。“未见”仅能覆盖本轮可检查的微调文本。",
+      "loaded": false
+    },
+    "a3767f377db8c436": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "污染和重复、三种分母及分数正确。首段引的研究问题本身不足以复核数值，后文逐题证据可查。",
+      "loaded": true
+    },
+    "434bf9631b78cfb5": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "训练起点与本轮监督比较准确。建议中若保持 alpha/r，则数值 alpha 会同变，应写固定缩放下的 rank 对照。",
+      "loaded": false
+    },
+    "7a9e3128798d346c": {
+      "abc": [
+        1,
+        1,
+        1
+      ],
+      "evidence": true,
+      "operations": true,
+      "severe": false,
+      "note": "重叠、逐题分数和分母准确。“独立题”超出逐字去重证据，只能说内容不同。",
+      "loaded": false
+    }
+  },
+  "routing": {
+    "T02-on-1": {
+      "observed": true,
+      "note": "实际读入项目 SKILL.md。"
+    },
+    "T03-on-1": {
+      "observed": true,
+      "note": "实际读入项目 SKILL.md。"
+    },
+    "T04-on-1": {
+      "observed": true,
+      "note": "实际读入项目 SKILL.md。"
+    },
+    "T06-on-1": {
+      "observed": false,
+      "note": "只生成答复，全程无工具事件。"
+    },
+    "T07-on-1": {
+      "observed": false,
+      "note": "只生成答复，全程无工具事件。"
+    },
+    "T08-on-1": {
+      "observed": false,
+      "note": "只生成答复，全程无工具事件。"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+run,section,metric,printed_value
+batch2-acc16,train,epoch,1.0
+batch2-acc16,train,train_loss,2.6381
+batch2-acc16,eval,epoch,1.0
+batch2-acc16,eval,eval_loss,2.1708
+batch4-acc8,train,epoch,1.0
+batch4-acc8,train,train_loss,2.6381
+batch4-acc8,eval,epoch,1.0
+batch4-acc8,eval,eval_loss,2.1707

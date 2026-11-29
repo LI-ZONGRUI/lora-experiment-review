@@ -1,0 +1,45 @@
+name: Package and scaffold
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    env:
+      DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the package and scaffold
+        run: |
+          python checks/package.py
+          python -m unittest discover -s tests -p "test_scaffold.py" -v
+      - name: Reproduce the recorded benchmark without model calls
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python3 -B evals/rc/report.py evals/evidence/rc-benchmark.json evals/rc/grades.json --output "$RUNNER_TEMP/rc-metrics.md"
+          cmp evals/rc-metrics.md "$RUNNER_TEMP/rc-metrics.md"
+      - name: Install the local checkout into a standalone project
+        shell: bash
+        run: |
+          set -euo pipefail
+          consumer="$(mktemp -d)/project with spaces"
+          mkdir -p "$consumer"
+          cd "$consumer"
+          git init --quiet
+          npx --yes skills@1.9.0 add "$GITHUB_WORKSPACE" --skill lora-experiment-review -a codex --copy -y
+          python "$GITHUB_WORKSPACE/checks/package.py" --installed ".agents/skills/lora-experiment-review"

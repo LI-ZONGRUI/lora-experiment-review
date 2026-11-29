@@ -1,0 +1,14 @@
+{
+  "a": {"src":"a.json#resolved","values":{"lora.r":4,"model.revision":"r01","optimizer.lr":0.01}},
+  "b": {"src":"b.json#resolved","values":{"lora.r":8,"model.revision":null,"optimizer.lr":0.01,"seed":10}},
+  "expected": {
+    "schema_version":"0.3","status":"ok",
+    "fields":[
+      {"key":"lora.r","a":4,"b":8,"match":"different"},
+      {"key":"model.revision","a":"r01","b":null,"match":"unverified"},
+      {"key":"optimizer.lr","a":0.01,"b":0.01,"match":"equal"},
+      {"key":"seed","a":null,"b":10,"match":"unverified"}
+    ],
+    "run_src":["a.json#resolved","b.json#resolved"]
+  }
+}

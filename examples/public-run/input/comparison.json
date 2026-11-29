@@ -1,0 +1,32 @@
+{
+  "gpu": "Tesla V100-PCIE-32GB, 32768 MiB",
+  "llamafactory_commit": "dced5f8804bfbf7109ef7c14401db6bd5cce7e53",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.8.0",
+    "llamafactory": "0.9.6.dev0",
+    "peft": "0.18.1"
+  },
+  "data_sha256": {
+    "keywords_train.jsonl": "f1f6077f0cdd781871f088ba51f44f30aec004e98a949fb2701ec61b719ca942",
+    "keywords_validation.jsonl": "017372b0de86473c9267a3268c19b33a67009c94bfc3bc93529f97ae01cdf9ad"
+  },
+  "effective_batch": 32,
+  "update_steps": 50,
+  "runs": [
+    {
+      "name": "batch4-acc8",
+      "batch": 4,
+      "accumulation": 8,
+      "return_code": 0,
+      "checkpoint_saved": true
+    },
+    {
+      "name": "batch2-acc16",
+      "batch": 2,
+      "accumulation": 16,
+      "return_code": 0,
+      "checkpoint_saved": true
+    }
+  ]
+}

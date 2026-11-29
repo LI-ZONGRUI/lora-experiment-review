@@ -1,0 +1,16 @@
+{
+  "schema_version":"0.2","status":"ok",
+  "steps":[
+    {"id":1,"tokens":[1,2,1],"sample_ids":[["t1"],["t1"]],"src":["a.md#s1","b.md#s1"]},
+    {"id":2,"tokens":[3,2,-1],"sample_ids":[["t2"],["t2"]],"src":["a.md#s2","b.md#s2"]}
+  ],
+  "token_total":[4,4,0],"stepwise":"different",
+  "loss_micro":[1.75,1,-0.75],
+  "items":[
+    {"id":"e1","score":[1,1,0],"max_points":[1,1],"match":"paired","src":["a.md#e1","b.md#e1"]},
+    {"id":"e2","score":[3,2,-1],"max_points":[3,3],"match":"paired","src":["a.md#e2","b.md#e2"]}
+  ],
+  "coverage":{"paired":2,"expected":[2,2],"observed":[2,2]},
+  "paired_points":[4,3,-1],"paired_max":4,"paired_micro":[1,0.75,-0.25],
+  "report_scope":"full","run_src":["a.md#表头","b.md#表头"]
+}

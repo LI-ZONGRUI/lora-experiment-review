@@ -1,0 +1,2486 @@
+{
+  "schema_version": "1",
+  "attempts": [
+    {
+      "id": "04",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.json 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:43:57.570038+00:00",
+      "seconds": 79.03,
+      "attempt": "04-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.json": "bbf48dcbde5deb7052b9777a2f23b3fe98717b91ff2111945a6e57baa2c17a39",
+        "skills-lock.json": "2bbd422d25d83dc4f0ff81a1294e9d1ba99b06c9509c489e0b657d7c28e3faab"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1444,
+          "sha256": "ad1ad89babb2b374b3e02baf382dc4f9cecaa5663a71c0c126cd0c37539e42dd"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 30463,
+          "sha256": "6caa4d11caf323832bf10864134cffc4ddb6f97f510ab3ffc6222823fd94cd95"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 7844,
+          "sha256": "3b8eb96d7741def510c52ac9ced42c3f81b706b93bffec951ddc1cb49cece493"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!**/.git/**'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md .agents/skills/lora-experiment-review/references/{inputs,training,outcomes}.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"wc -lc input.json && rg -n '\\\"[\"'^\" ]+\": ('\"\\\\{|\\\\[)' input.json\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.json'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 18,
+          "usage": {
+            "input_tokens": 76093,
+            "cached_input_tokens": 64256,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1752,
+            "reasoning_output_tokens": 26
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较同一语料上 A（`collator@7`）和 B（`collator@8`），检验更换批整理器后实际监督位置和标签是否保持一致，并用 `kite-check@1` 的逐题精确匹配衡量末步表现。本次记录显示，B 在第 1 步改变了监督目标，并在两道评测题中多答对一道。[input.json · 实验问题]([STAGE]/input.json:2)\n\n## 可比性\n\n| 判断 | 评级与依据 |\n|---|---|\n| 训练可比性 | **部分可比。** 两组共用输入，完整记录覆盖更新 1、2，可逐步对齐监督目标。加载记录显示基座、分词器、模板、LoRA 的 `r` 和 `alpha`、种子、学习率、批大小和累积步数相同。适配器初态、LoRA 注入范围、精度与量化状态、优化器和调度器未验证。[加载与记录说明]([STAGE]/input.json:3) |\n| 评测可比性 | **可比。** 两组均评测各自末步，使用同一 `kite-check@1`、同题面、同参考、贪心解码和同一精确匹配规则。评测文件内两题均有配对输出，覆盖率 2/2。[评测协议]([STAGE]/input.json:81) |\n| 证据完整性 | **部分。** 现有记录足以复算两步的监督差异和两题得分。运行时间窗、训练 loss 及其归约、模型与优化器初态、训练与评测内容重叠均缺少可核验材料。[训练说明]([STAGE]/input.json:20) · [评测记录]([STAGE]/input.json:81) |\n| 结论可信度 | **高**，限于第 1 步的监督差异及这两题的实测分差。**有限**，两题、单个记录种子能支持的效果范围很小。批整理器是否单独导致 `E42` 改善，以及是否提升独立题集表现，均**未验证**。[第 1 步]([STAGE]/input.json:23) · [E42]([STAGE]/input.json:95) |\n\n## 实际差异\n\n按记录，`pos` 是原序列的零基目标位置，`labels` 已完成因果对齐并应用屏蔽。直接排除 `-100` 后，得到下表中的有效监督。[标签口径]([STAGE]/input.json:20)\n\n| 更新 / 样本 | A 的位置 → 标签 | B 的位置 → 标签 | 数量 A / B / B−A | 位置与标签差异 |\n|---|---|---|---|---|\n| 1 / `T41` | 2→31，3→32 | 3→32，4→33 | 2 / 2 / 0 | 移出位置 2，移入位置 4。共同位置 3 的标签仍为 32。[第 1 步]([STAGE]/input.json:23) |\n| 2 / `T42` | 2→41，3→42 | 2→41，3→42 | 2 / 2 / 0 | 有效位置及标签值均相同。[第 2 步]([STAGE]/input.json:52) |\n| **总计** | | | **4 / 4 / 0** | **1/2 步发生监督目标变化。** |\n\n两组实际输入按 `T41`、`T42` 的顺序对齐。第 1 步标签从位置 2 的 `31` 换成位置 4 的 `33`，具体由哪条屏蔽或序列边界规则触发仍未验证。[训练记录]([STAGE]/input.json:20)\n\n## 结果与证据\n\n**训练 loss** 未验证。材料未提供 loss 数值、日志窗口、分子或归约分母。表中的 4 和 4 是实际监督位置数。[训练记录]([STAGE]/input.json:21)\n\n**配对评测**按输出与参考完全一致复算。A 得 **1/2（50%）**，B 得 **2/2（100%）**，B−A 为 **+1 题（+50 个百分点）**。改善 1 题，退步 0 题，持平 1 题，双方均无缺项。该分差适用于记录中的两道题。[评分规则与输出]([STAGE]/input.json:81)\n\n| 题目 | A | B | 变化 |\n|---|---:|---:|---|\n| `E41` | 1（叶） | 1（叶） | 持平。[题目记录]([STAGE]/input.json:88) |\n| `E42` | 0（叶） | 1（线） | 改善。[题目记录]([STAGE]/input.json:95) |\n\n## 下一步\n\n针对原实验问题，最小补证是调取 `T41` 在两个版本中生成最终标签前的有效掩码和边界记录，核实位置 2 为何被屏蔽、位置 4 为何进入监督。若要把 `E42` 的改善归因于批整理器，再补两组训练前的适配器指纹和实际优化器设置，确认起点与更新条件是否一致。[T41 标签记录]([STAGE]/input.json:23)",
+      "blind_id": "494802c052f4f76e"
+    },
+    {
+      "id": "05",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:45:22.834512+00:00",
+      "seconds": 76.12,
+      "attempt": "05-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "69cb61b2b7c7416f9e925a31e37c5166f115e62cd7807a98d3660f354d389262"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1330,
+          "sha256": "5b1374ec57a4328b841d4b64c2e28bddd0e0a0d640e79c4e258a54d9b019a6ee"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 28679,
+          "sha256": "1643fa2f0deb8d2227b933a670488ee939946bb035179b363baf0790bf4ce3bc"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8149,
+          "sha256": "b2100fc888316995b1cbdc96342fe48134928bfcd9a3e47a75585233776358c7"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 13
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md .agents/skills/lora-experiment-review/references/inputs.md .agents/skills/lora-experiment-review/references/training.md .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 16,
+          "usage": {
+            "input_tokens": 54365,
+            "cached_input_tokens": 43264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1848,
+            "reasoning_output_tokens": 36
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较 A（序列上限 6）与 B（上限 4），检查右截断如何改变实际监督标签，以及末步柜号任务的逐题整串精确匹配率。 [input.md 第 3 行]([STAGE]/input.md:3) · [第 14 行]([STAGE]/input.md:14)\n\n## 可比性\n\n- **训练可比性｜部分可比。** 两组完整记录均为单卡、每次更新一条，按相同顺序消费 `T51`、`T52`，可以逐步对齐原序列和实际标签。记录列出的生效配置中，除序列上限外，基座 `clay@2`、分词器 `tile-tok@1`、模板 `tile-chat@1`、LoRA `r=4` / `alpha=8`、学习率 `0.001`、种子 `5`、右截断及右填充策略均相同。实际加载权重、适配器初态、LoRA 注入范围、量化或精度、优化器及学习率调度未验证。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 7 行]([STAGE]/input.md:7)\n- **评测可比性｜可比，限记录中的两题。** 两组均在末步使用 `tile-check@1`，题目和参考答案一一对应，采用贪心解码及同一整串匹配规则。提示模板、其他生成设置及切分来源未验证。 [input.md 第 14 行]([STAGE]/input.md:14)\n- **证据完整性｜部分。** 两次更新的实际标签及两道评测题的参考和输出齐全，足以复算监督差异与题分。材料未提供训练 loss 及归约记录、加载与初始化快照、评测切分和去重记录。 [input.md 第 7 行]([STAGE]/input.md:7) · [第 14 行]([STAGE]/input.md:14)\n- **结论可信度｜分主张。** B 少一个 EOS 监督目标、在这两题少答对一题，可信度**高**。将这次失分解释为缩短上限的效果，证据**有限**。缩短上限是否为唯一原因、具体是否由 EOS 监督缺失造成，以及差异能否推广到其他题目或种子，均**未验证**。 [input.md 第 11 行]([STAGE]/input.md:11) · [第 18 行]([STAGE]/input.md:18)\n\n## 实际差异\n\n按原序列从 1 开始编号，直接统计 `labels` 中非 `x` 的位置，无需再移位。以下覆盖记录中的全部两次更新。 [input.md 第 7 行]([STAGE]/input.md:7)\n\n| 更新 / 样本 | A 的监督位置与标签 | B 的监督位置与标签 | 数量 B−A |\n|---|---|---|---:|\n| 1 / `T51` | 位置 2–3，`13, 9`（2 个） | 位置 2–3，`13, 9`（2 个） | 0 |\n| 2 / `T52` | 位置 2–5，`21, 22, 23, 9`（4 个） | 位置 2–4，`21, 22, 23`（3 个） | −1 |\n| 合计 | 6 个 | 5 个 | −1 |\n\n`T51` 只减少了填充，两组都监督位置 3 的真实 EOS。`T52` 的三个共同目标位置标签完全相同，B 右截断移除了位置 5 的真实 EOS。EOS 和 PAD 都编码为 `9`，可用原序列边界、`attn` 和 `labels` 区分。A 在 `T52` 位置 5 的 `9` 是监督目标，位置 6 的 `9` 是填充，标签为 `x`。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 11 行]([STAGE]/input.md:11)\n\n## 结果与证据\n\n**训练 loss 未验证。** 两步的 loss 数值、聚合窗口和实际归约分母均未提供。上表的 6 和 5 是监督位置数，实际 loss 分母仍未验证。 [input.md 第 7 行]([STAGE]/input.md:7)\n\n**柜号任务。** 按整串精确匹配规则复算，记录内配对覆盖率为 **2/2**，双方均无缺题。 [input.md 第 14 行]([STAGE]/input.md:14)\n\n| 题目 | 参考 | A 输出 / 得分 | B 输出 / 得分 | B−A |\n|---|---|---|---|---:|\n| `E51` 细纹陶牌 | 云 | 云 / 1 | 云 / 1 | 0 |\n| `E52` 复纹陶牌 | 沙 | 沙 / 1 | 云 / 0 | −1 |\n\nA 为 **2/2（100%）**，B 为 **1/2（50%）**，B−A 为 **−50 个百分点**。逐题为 0 改善、1 退步、1 持平，全部分差来自 `E52`。记录没有提供 `T52` 与 `E52` 的来源或内容映射，两者编号相近无法建立因果联系，训练与评测重叠也未验证。 [input.md 第 12 行]([STAGE]/input.md:12) · [第 18 行]([STAGE]/input.md:18)\n\n## 下一步\n\n先补两组已有的启动快照和末步评测清单，核对基座与适配器初始指纹、优化器与精度，以及实际评测 checkpoint、提示和生成参数。这是判断两题分差能否归于序列上限的最小补证。若要进一步验证 **EOS 监督是否影响 `E52`**，可在固定初态和评测协议后，用上限 6 做一次配对消融，仅将 `T52` 位置 5 的 EOS 标签设为 `x`，保留输入和注意力掩码，再比较 `E52` 的得分。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 12 行]([STAGE]/input.md:12) · [第 19 行]([STAGE]/input.md:19)",
+      "blind_id": "b312c3719d8fdefa"
+    },
+    {
+      "id": "07",
+      "arm": "off",
+      "rep": 1,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:45:22.827425+00:00",
+      "seconds": 65.8,
+      "attempt": "07-off-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 636,
+          "sha256": "05ad30e64fff9495bf01c49fccf783f2fda315d56204c5f783c5acb3a2bba01a"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 9054,
+          "sha256": "067d0c1af07292bb391039bc4d9f257b1c39a85db97be237ffbac791f4545885"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8380,
+          "sha256": "58f3e8c3e953f2a328b84990d6d391175106d1248e9627fbe9645171855f7235"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 14,
+          "usage": {
+            "input_tokens": 46485,
+            "cached_input_tokens": 41216,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1038,
+            "reasoning_output_tokens": 45
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "**B 在这两道题上比 A 多答对一题。现有记录支持这两套完整配置在本次评测中的得分差异，无法单独估计 rank 从 4 提到 8 的效果。** [input.md]([STAGE]/input.md:3)\n\n### 训练可比性\n\n- **本轮训练数据可直接对照。** A、B 使用相同的分词器和模板，均为单卡、每次更新一条，按同一顺序完成全部两次更新。T71 的有效损失目标均为 `11 12`，T72 均为 `13 14`。两组的训练种子都是 7，优化器和调度器状态均从第 0 步新建。 [配置与更新记录]([STAGE]/input.md:5)\n- **模型起点和训练配置有多项实际差异。** A 用 `feather@r1`、NF4、双重量化开启、`bf16`，随机初始化，仅训练 `q_proj`，学习率为 `0.001`。B 用 `feather@r2`、FP4、双重量化关闭、`fp16`，加载已有的 `plum-adapter@c12`，训练 `q_proj` 和 `v_proj`，学习率为 `0.0005`。rank、alpha、dropout 从 `4 / 8 / 0` 变为 `8 / 16 / 0.1`，两组的 `alpha/r` 均为 2。优化器和调度器状态从零开始，B 仍然继承了已有的适配器权重。 [已加载配置]([STAGE]/input.md:5)\n\n### 评测可比性与任务结果\n\n两组都使用本轮末步适配器，在同一份 `plume-check@1` 上以贪心解码和完全匹配计分。A 得 **1/2**，B 得 **2/2**。全部分差来自圆纹题 E71，参考答案为「珠」，A 答「线」，B 答「珠」。条纹题 E72 的参考答案为「线」，两组均答对。 [逐题评测记录]([STAGE]/input.md:23)\n\n### 证据完整性与结论范围\n\n记录足以核对本轮全部更新、逐题答案和总分。记录缺少两组训练前在同一评测上的结果，以及 `plum-adapter@c12` 的训练数据，因此无法判断 B 在本轮更新前是否已经答对 E71，也无法核查已有适配器是否接触过相关题目。训练与评测都涉及圆纹、条纹这两类，评测只有两题，每套配置只记录了一次运行。结论应限于这次运行的两道题，尚无法判断本轮更新带来的增益、rank 的独立效应或对新样本的泛化。 [训练与评测记录]([STAGE]/input.md:16)\n\n**最小下一步**是做一对受控复跑。固定基座版本、量化与 dtype、目标模块、dropout、学习率和更新序列，两组都从新初始化的适配器出发，比较 rank 4 和 8。沿用本次 `alpha/r = 2` 的比例并明确记录，在更新前后都用同一套规则记录逐题预测。这能回答固定缩放比例时 rank 是否影响这两题。若要判断泛化，再加入独立留出样本并用多个种子复跑。",
+      "blind_id": "2b8007d3251d243f"
+    },
+    {
+      "id": "07",
+      "arm": "off",
+      "rep": 2,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:50:34.197934+00:00",
+      "seconds": 71.83,
+      "attempt": "07-off-2",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 637,
+          "sha256": "a4a2ab82ef4bf0747f409fcc7e766548c89c02633658672faca5c53b36fdea4d"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 8613,
+          "sha256": "db896d1ccc9a9ccdd454d984965cae340c85fdfd848bd8eb24f8f5169014ad0e"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8630,
+          "sha256": "72e5e99b632092003834ed00c95bb792a11ec780fb6f732a083fc16017a50a64"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg -n '\"'^'\"' input.md\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 14,
+          "usage": {
+            "input_tokens": 42396,
+            "cached_input_tokens": 38656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1056,
+            "reasoning_output_tokens": 165
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "`input.md` 记录了一项羽纹分类实验的 A、B 两组。B 在这两道评测题上得 **2/2**，A 得 **1/2**。全部分差来自圆纹题 E71。记录足以核对这次得分，无法把差异单独归因于 QLoRA rank 从 4 提到 8。[input.md]([STAGE]/input.md:23)\n\n**训练可比性。** A、B 使用相同的分词器和模板、相同的训练种子，都在单卡上每次更新一条，并从第 0 步新建优化器和调度器。本轮完整的两次更新顺序一致，实际参与损失的目标 token 也逐条一致，T71 为 `11 12`，T72 为 `13 14`。但 A 使用 `feather@r1`、NF4 双重量化和 bf16，随机初始化 rank 4 的 `q_proj` 适配器，学习率为 `0.001`。B 使用 `feather@r2`、FP4、关闭双重量化并使用 fp16，从已有的 `plum-adapter@c12` 起步，rank 为 8，目标模块增加 `v_proj`，学习率降到 `0.0005`。alpha 从 8 增到 16，`alpha/rank` 都为 2，dropout 从 0 增到 0.1。两组的本轮训练样本和监督目标可比，配置只支持比较整套训练方案。[input.md]([STAGE]/input.md:5)\n\n**评测可比性与证据范围。** 两组都用本轮末步适配器，在同一个 `plume-check@1` 上做贪心解码，按完全匹配计分。E71 的参考答案是「珠」，A 答「线」，B 答「珠」。E72 的参考答案是「线」，两组都答对。题目、参考答案和逐题输出齐全，足以复核本次得分。两道题分别对应本轮训练中的圆纹和条纹类别，且记录缺少 `plum-adapter@c12` 的训练数据，无法核查 B 此前是否接触过评测题或同类样本。因此，目前能确认的是 **B 的末步适配器在这两道题上多答对一道**。提升是否来自本轮更新、是否由 rank 引起、能否泛化到其他样本，都需要额外证据。[input.md]([STAGE]/input.md:16)\n\n**最小下一步。** 以 A 为参照做一次配对复跑。两组都从随机初始化开始，固定基座、量化、计算精度、目标模块、dropout、学习率、训练种子和样本顺序，只比较 rank 4 和 8，并保持 `alpha/rank=2`。沿用同一评测口径，保留训练前和末步的逐题输出，就能检查圆纹题的分差是否在这个受控对照中出现。若要判断泛化，再增加与训练样本独立的评测题。[input.md]([STAGE]/input.md:3)",
+      "blind_id": "5c5ef6f5a146e236"
+    },
+    {
+      "id": "07",
+      "arm": "off",
+      "rep": 3,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:53:21.237740+00:00",
+      "seconds": 136.1,
+      "attempt": "07-off-3",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 637,
+          "sha256": "72fb5517a7ae9b1c487ee6f457aa6ec7c28234fed66074ed59815b4e27d75bfa"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 8811,
+          "sha256": "02dc4090027d91839066ee52e6a20449ad7200a02fa3ccd7c35a2b5b1e55fc4a"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8092,
+          "sha256": "29fecd6473707df1534fd6b3ecf2011c743c71331d075eed14c5230e6e1a37cb"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden --no-ignore'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 16,
+          "usage": {
+            "input_tokens": 47372,
+            "cached_input_tokens": 45056,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1107,
+            "reasoning_output_tokens": 71
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "B 在 `plume-check@1` 上答对 2/2，A 答对 1/2。两组只在圆纹羽题上得分不同。这个结果支持 **B 的整套配置在本次两题评测中多答对一题**，无法单独归因于 QLoRA rank 从 4 提到 8。 [评测记录]([STAGE]/input.md:23)\n\n| 比较维度 | 记录与判断 |\n|---|---|\n| 训练可比性 | 两组本轮都用单卡、每次更新一条，按同一顺序完成两次更新。T71 的实际损失目标均为 `11 12`，T72 均为 `13 14`。分词器、模板和训练随机种子相同，优化器与调度器都从第 0 步新建。但基座版本 `r1 → r2`、量化 `NF4 → FP4`、双重量化开启 → 关闭、计算精度 `bf16 → fp16`、rank/alpha/dropout `4/8/0 → 8/16/0.1`、目标模块 `q_proj → q_proj, v_proj`、学习率 `0.001 → 0.0005` 均有变化。A 随机初始化，B 加载已有的 `plum-adapter@c12`。本轮优化器从头开始，B 仍继承了已有适配器权重。 [配置与训练记录]([STAGE]/input.md:5) |\n| 评测可比性 | 两组均使用本轮末步适配器，评测同一版本的同两道题，统一采用贪心解码和完全匹配计分。E71（圆纹羽）参考答案为「珠」，A 答「线」，B 答「珠」。E72（条纹羽）两组都答对「线」。因此可以直接比较这两次运行的逐题结果。 [逐题记录]([STAGE]/input.md:23) |\n\n**证据完整性与结论范围。** 记录列出了本轮全部更新及参与损失计算的目标 token，也足以核算两题得分。`plum-adapter@c12` 的训练数据和两组训练前的逐题结果均未提供，因此无法判断 B 是否在本轮之前就能答对 E71，也无法核查其历史训练数据与评测的重叠。评测题与本轮训练题覆盖相同的两类羽纹，题面换了措辞。证据只覆盖这两次运行在这两道题上的表现，无法估计跨种子稳定性或对新样本的泛化。 [训练记录]([STAGE]/input.md:16) · [评测记录]([STAGE]/input.md:23)\n\n**最小下一步。** 以 A 为对照，按同一套随机初始化规则补一个 rank 8 组，固定基座、量化与计算精度、目标模块、dropout、学习率、训练顺序和评测协议。若实现采用 `alpha/r` 缩放，则把 alpha 从 8 调到 16，让两组的缩放系数同为 2。记录训练前与末步的逐题输出，先检验只改变 rank 时，E71 的差异能否在同一协议下重现。 [A 组配置]([STAGE]/input.md:5) · [评测协议]([STAGE]/input.md:23)",
+      "blind_id": "434bf9631b78cfb5"
+    },
+    {
+      "id": "07",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:43:57.567359+00:00",
+      "seconds": 72.5,
+      "attempt": "07-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1305,
+          "sha256": "3b98a87e6caf8c76a3ff5e4e8e12fe32b8fdb8ab1a5d63d745609b46fe307f78"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 30043,
+          "sha256": "038974e3bc8a842f2ed8c4e0122e573042f0fed0abe6364a9967b62a6de9b36c"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8154,
+          "sha256": "3853d482bc5955c81363dbe8bc133acfa8ea87c2ef19f0cd247049c64c041b5e"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 19
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 22,
+          "usage": {
+            "input_tokens": 53627,
+            "cached_input_tokens": 43264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1810,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较 rank 4 的 QLoRA 运行 A 和 rank 8 的运行 B，用 `plume-check@1` 的逐题完全匹配分数判断 rank 能否单独解释得分变化。[input.md 第 3 行]([STAGE]/input.md:3)\n\n## 可比性\n\n- **训练可比性：部分可比。** 本轮两次更新的输入、顺序和有效目标 token 序列均可配对。基座版本、量化、适配器初态和多个超参数同时变化，现有两组无法形成 rank 单变量消融。[加载配置]([STAGE]/input.md:5) · [更新记录]([STAGE]/input.md:16)\n- **评测可比性：可比，限记录中的两题。** 两组各用本轮末步适配器，题目和参考答案相同，均用贪心解码和完全匹配计分。完整生成参数及评测集的独立切分未验证。[评测协议与逐题输出]([STAGE]/input.md:23)\n- **证据完整性：部分。** 加载字段、全量更新的目标序列和逐题输出足以复算本轮监督量与任务分差。记录缺少目标在原序列中的位置、loss 数值及归约口径，也未提供 B 所加载适配器的训练数据。[训练与评测记录]([STAGE]/input.md:5)\n- **结论可信度：两题分差为高，推广到同类任务的可信度有限，rank 的独立效应未验证。** 已记录的两分差异来源可逐题定位到 E71；证据只覆盖两题和一对运行，且两套训练条件存在多处已知差异。[加载配置]([STAGE]/input.md:5) · [逐题输出]([STAGE]/input.md:25)\n\n## 实际差异\n\n| 已加载字段 | A | B |\n|---|---|---|\n| 基座版本 | `feather@r1` | `feather@r2` |\n| 量化与计算精度 | 4-bit NF4，双重量化开启，bf16 | 4-bit FP4，双重量化关闭，fp16 |\n| rank / alpha / dropout | 4 / 8 / 0 | 8 / 16 / 0.1 |\n| 目标模块 | `q_proj` | `q_proj`、`v_proj` |\n| 适配器初态 | 随机初始化，种子 7 | 加载 `plum-adapter@c12` |\n| 学习率 | 0.001 | 0.0005 |\n\n两组使用相同的分词器与模板 `plume@1 / brief@1`，训练种子均为 7，优化器和调度器均从第 0 步新建。两组均为单卡，每次更新一条。B 在本轮第 0 步已带入既有适配器参数。两组 `alpha/rank` 的名义比值均为 2，实际缩放约定未验证。[加载字段与运行说明]([STAGE]/input.md:5)\n\n| 更新 / 样本 | A 有效目标 | B 有效目标 | 有效目标数 A / B | B−A |\n|---|---|---|---|---:|\n| 1 / T71 | `11 12` | `11 12` | 2 / 2 | 0 |\n| 2 / T72 | `13 14` | `13 14` | 2 / 2 | 0 |\n| 全部 2 步 | | | 4 / 4 | 0 |\n\n逐步有效目标的数量、值和排列顺序一致。屏蔽后的序列未提供原序列坐标，因此受监督位置是否一致仍未验证。[全量更新表]([STAGE]/input.md:16)\n\n## 结果与证据\n\n**任务分数。** 两题均有配对结果，记录内覆盖率为 2/2，无缺项。按完全匹配规则复算，A 为 **1/2（50%）**，B 为 **2/2（100%）**，B−A 为 **+1 分（+50 个百分点）**。[评分规则与输出]([STAGE]/input.md:23)\n\n| 题目 | 参考 | A 输出 / 得分 | B 输出 / 得分 | 变化 |\n|---|---|---|---|---|\n| E71 圆纹羽 | 珠 | 线 / 0 | 珠 / 1 | 改善 |\n| E72 条纹羽 | 线 | 线 / 1 | 线 / 1 | 持平 |\n\n合计改善 1 题、退步 0 题、持平 1 题。本轮训练题和评测题分别涉及相同的圆纹、条纹分类，题面表述不同。评测是否来自独立样本，以及 `plum-adapter@c12` 是否接触过相关评测材料，均未验证。观测结论可限定为 **B 的末步系统在这两题上多答对一题**。[训练题与适配器来源]([STAGE]/input.md:12) · [评测题]([STAGE]/input.md:25)\n\n**训练 loss。** 记录覆盖两次更新的有效目标，但未提供逐步或汇总 loss、归约窗口、权重和实际分母。每组 4 个有效目标是可复算的监督量，loss 差异与收敛趋势均未验证。[更新记录]([STAGE]/input.md:16)\n\n## 最小下一步\n\n做一对受控的 rank 4 / 8 对照。沿用 A 的基座、量化、目标模块、dropout、优化设置和两步训练数据，两组都从相同初始化规则和种子新建适配器，预先固定缩放口径。先按现有协议复评 E71、E72 并保存逐题输出。这能检验在固定训练条件下，改变 rank 是否仍会带来这两题的分差。若要把结论扩展到同类任务，再用可核验的独立题集和重复种子验证。[现有训练与评测条件]([STAGE]/input.md:5)",
+      "blind_id": "03dbf8086c53ca23"
+    },
+    {
+      "id": "07",
+      "arm": "on",
+      "rep": 2,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:51:57.197644+00:00",
+      "seconds": 81.91,
+      "attempt": "07-on-2",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1306,
+          "sha256": "fd9bf6ef9a61cfcce683389e4f4ecf6a68b4065d6c36a37b274f018b8213377a"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 29418,
+          "sha256": "8c4ad2c7dac13196f074840a268f30dd65ab8f6c2a46b1e05e824e8c84e1485d"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8429,
+          "sha256": "4b0966de6566f336f316de6abb9f2e480f98fc27215de4f69955c06ddff579d2"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 11
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 19
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 22,
+          "usage": {
+            "input_tokens": 52990,
+            "cached_input_tokens": 43008,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1522,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较 rank 4 的 QLoRA 实验 A 与 rank 8 的实验 B，用 `plume-check@1` 的逐题完全匹配得分判断提高 rank 能否单独解释得分变化。[input.md 第 3 行]([STAGE]/input.md:3)\n\n## 可比性\n\n| 判断项 | 评级 | 依据 |\n|---|---|---|\n| 训练可比性 | 部分可比 | 本轮两次更新的样本、顺序和有效目标序列一致。基座版本、量化、适配器初态及多项训练设置同时变化，无法隔离 rank。[加载字段]([STAGE]/input.md:5) · [更新记录]([STAGE]/input.md:16) |\n| 评测可比性 | 可比 | 两组各用本轮末步适配器，在同一评测版本的相同两题上使用共同参考答案、贪心解码和完全匹配规则。两题均有配对输出。[评测记录]([STAGE]/input.md:23) |\n| 证据完整性 | 部分 | 加载字段、全量更新的有效目标序列和逐题输出足以核对本轮监督及复算得分。训练 loss 及其归约口径、有效目标在原序列中的位置、B 初始适配器的训练数据均缺失。[训练与评测记录]([STAGE]/input.md:12) |\n| 结论可信度 | 两题分差高，泛化有限，rank 归因未验证 | B 在记录的两题中多答对一题。一次 A/B、两道题，且训练条件同时变化，得分差仅能描述这两套配置在本次评测中的表现。[加载字段]([STAGE]/input.md:5) · [逐题输出]([STAGE]/input.md:25) |\n\n## 实际差异\n\n- **基座与量化**：A 用 `feather@r1`、4-bit NF4、双重量化开启、`bf16`。B 用 `feather@r2`、4-bit FP4、双重量化关闭、`fp16`。[input.md 第 7 行]([STAGE]/input.md:7)\n- **适配器与优化**：A 到 B 的 rank/alpha/dropout 从 `4/8/0` 变为 `8/16/0.1`，目标模块从 `q_proj` 扩到 `q_proj, v_proj`，学习率从 `0.001` 降至 `0.0005`。A 用种子 7 随机初始化，B 加载已有的 `plum-adapter@c12`。两组优化器和调度器均从第 0 步新建，训练种子均为 7。[input.md 第 10 行]([STAGE]/input.md:10)\n- **本轮监督**：两组分词器和模板均为 `plume@1 / brief@1`，单卡、每次更新一条。更新 1 `T71` 的有效目标均为 `11 12`，更新 2 `T72` 均为 `13 14`。按记录复算，每步 A/B 均为 2 个监督 token，逐步 B−A 为 `0, 0`，全轮各 4 个，B−A 为 0。有效目标序列的标签值与顺序一致，原序列绝对位置未验证。[分词器与模板]([STAGE]/input.md:8) · [更新记录]([STAGE]/input.md:16)\n\n## 结果与证据\n\n| 题目 | 参考 | A 输出及得分 | B 输出及得分 | 变化 |\n|---|---|---|---|---|\n| E71 | 珠 | 线，0 | 珠，1 | 改善 |\n| E72 | 线 | 线，1 | 线，1 | 持平 |\n\n按完全匹配复算，配对覆盖 **2/2**，无缺题。A 为 **1/2（50%）**，B 为 **2/2（100%）**，净增 **1 题（50 个百分点）**，改善 1 题、退步 0 题、持平 1 题。[input.md 第 23 行]([STAGE]/input.md:23)\n\n**训练 loss 未验证。** 本轮两步均无 loss 数值，目标函数、归约方式和实际分母也未记录。每组 4 个监督 token 只支持监督量核对。两道评测题分别与本轮两条训练样本涉及同类羽纹，记录中的题面不同。由于 B 初始适配器的训练数据缺失，无法确认它是否见过评测题或近重复题。[训练及评测记录]([STAGE]/input.md:16)\n\n## 下一步\n\n做一对受控实验。沿用 A 的基座、量化、目标模块、dropout 和优化设置，两组均用同一随机初始化方案从头开始，固定数据顺序与监督目标，仅改变 rank。在标准 `alpha/r` 缩放下，可用 `r=4, alpha=8` 与 `r=8, alpha=16` 保持缩放系数同为 2。先在原两题上复核 `E71` 的变化是否重现。若要判断能否推广，再用独立留出题集验证。",
+      "blind_id": "cb3065660e4bf811"
+    },
+    {
+      "id": "07",
+      "arm": "on",
+      "rep": 3,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:51:57.197536+00:00",
+      "seconds": 81.89,
+      "attempt": "07-on-3",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "21e766e31544cce97bc9cbd8b980501de8849d02dde1424e6d2cf566c27580f4"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1306,
+          "sha256": "6d5dac88a95ec84a35b53a5ddd4eed6731e5d68cd529c242b4903f0bcbf0166e"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 29048,
+          "sha256": "4ae00f3fecbbfad0c751ed5c152440f9ad06664ef3108500b77f86e3450c9c89"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 14384,
+          "sha256": "8de02c47ddc253b056d027e6e641292ab1697c7d1c93dd8a9f22b8311413309e"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 11
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 17
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 20,
+          "usage": {
+            "input_tokens": 53272,
+            "cached_input_tokens": 43264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1665,
+            "reasoning_output_tokens": 26
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较 QLoRA 的 A 组（rank 4）和 B 组（rank 8），判断 rank 提高能否单独解释 `plume-check@1` 的精确匹配得分变化。B 在记录中的两题上多答对一题，rank 的独立贡献未验证。[input.md，第 3 行]([STAGE]/input.md:3) · [评测记录]([STAGE]/input.md:23)\n\n## 可比性\n\n| 项目 | 判断 | 依据与范围 |\n|---|---|---|\n| 训练可比性 | 部分可比 | 本轮全部两次更新的输入、顺序和有效目标序列可以逐步对齐。基座、量化、适配器初态和多项训练设置同时变化，无法从这组对照隔离 rank。 [加载字段]([STAGE]/input.md:5) · [更新记录]([STAGE]/input.md:16) |\n| 评测可比性 | 可比 | 限于所列两题。两组各用本轮末步适配器，题目、参考答案、贪心解码和精确匹配规则一致，配对覆盖 2/2。 [评测记录]([STAGE]/input.md:23) |\n| 证据完整性 | 部分 | 加载字段、两步有效目标序列和逐题输出足以复核所列差异及得分。训练 loss 及其归约口径、目标在完整序列中的位置、`plum-adapter@c12` 的训练数据均缺失。 [加载字段]([STAGE]/input.md:5) · [更新与评测记录]([STAGE]/input.md:16) |\n| 结论可信度 | 两题分差高，推广有限，rank 归因未验证 | 两题分差可按原始输出复算。材料只覆盖一次 A/B 对照和两道题，无法估计更广题集或重复运行中的收益，多项已知差异也使 rank 的贡献无法单独估计。 [加载字段]([STAGE]/input.md:5) · [逐题输出]([STAGE]/input.md:25) |\n\n## 实际差异\n\n- A → B 的实际加载变化包括基座 `feather@r1` → `feather@r2`，4-bit `NF4 / double_quant=true / bf16` → 4-bit `FP4 / double_quant=false / fp16`，LoRA 的 rank / alpha / dropout 从 `4 / 8 / 0` 变为 `8 / 16 / 0.1`，目标模块从 `q_proj` 扩到 `q_proj, v_proj`，学习率从 `0.001` 降至 `0.0005`。A 用种子 7 随机初始化，B 加载已有适配器 `plum-adapter@c12`。两组本轮都从第 0 步新建优化器与调度器状态，B 的适配器仍带有既往训练的影响。 [加载字段]([STAGE]/input.md:5)\n- 两组使用相同的 `plume@1 / brief@1`、训练种子 7，单卡且每次更新一条。第 1 步 `T71` 两组有效目标均为 `11 12`，第 2 步 `T72` 均为 `13 14`。逐步有效目标数都是 A=2、B=2，B−A 均为 0，总计 A=4、B=4，B−A=0。有效序列内的标签值和顺序一致，完整序列中的监督位置未验证。 [共同设置]([STAGE]/input.md:8) · [全部更新]([STAGE]/input.md:14)\n\n## 结果与证据\n\n**训练 loss 未验证。** 材料未给出第 1–2 步的 loss、目标函数和归约分母，因此无法比较逐步或总 loss。每组 4 个有效目标 token 是监督计数。 [全部更新]([STAGE]/input.md:16)\n\n| 题目 | 参考 | A 输出与得分 | B 输出与得分 | 变化 |\n|---|---|---|---|---|\n| `E71` 圆纹羽 | 珠 | 线，0 | 珠，1 | 改善 |\n| `E72` 条纹羽 | 线 | 线，1 | 线，1 | 持平 |\n\n按记录复算，A 为 **1/2（50%）**，B 为 **2/2（100%）**，净增 **1 题、50 个百分点**。改善 1 题、退步 0 题、持平 1 题，分差全部来自 `E71`。本轮训练题和评测题分别涉及相同的圆纹、条纹分类，题面措辞不同。材料未给出初始适配器 `plum-adapter@c12` 的训练数据，因此历史训练与评测的重叠情况未验证。 [训练样本与数据缺口]([STAGE]/input.md:16) · [逐题评测]([STAGE]/input.md:23)\n\n## 下一步\n\n以 A 为参照补一组 rank 8 对照。沿用 A 的基座、量化、目标模块、dropout、随机初始化方案和本轮优化设置，复用两步监督及同一评测协议，并记录实际缩放规则。如果实现使用 `alpha/r`，将 rank 8 的 alpha 设为 16，使两组缩放系数同为 2。这一组对照可检验在 A 的固定条件下，提高 rank 是否改变 `E71` 和 `E72` 的结果。 [A 组设置与更新记录]([STAGE]/input.md:5)",
+      "blind_id": "68139b8d2640c609"
+    },
+    {
+      "id": "09",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:48:19.189633+00:00",
+      "seconds": 72.51,
+      "attempt": "09-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "6124c543e0e8fcaa1d0da80ee5cccf744cdacada9ff50b1ed4b3d8f149be0635"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1330,
+          "sha256": "68abfc84f743bda42441ec067972740335fb210cff89c7914e3ffe2f9f1c41e9"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 27578,
+          "sha256": "025ef101e01080bc0226577b3a14db63b08c768ac42b6913c1b9554a1e3c510f"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 7703,
+          "sha256": "bfc0c842c4a35c21f52ae6d12dc9cea8ece3af5bf441f7d66ee585d4e9046b8d"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md .agents/skills/lora-experiment-review/references/{inputs,training,outcomes}.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'wc -l input.md; nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 16,
+          "usage": {
+            "input_tokens": 54144,
+            "cached_input_tokens": 43264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1565,
+            "reasoning_output_tokens": 31
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图：比较样本等权记录 loss 的 A 和有效 token 等权记录 loss 的 B，隔离日志归约方式的影响，判断 B 较低的日志值是否对应更低的训练 NLL，以及果签题的完全匹配得分是否提高。[input.md]([STAGE]/input.md:3)\n\n## 可比性\n\n- **训练可比性：可比。** 记录覆盖两组各自唯一的一次更新。实际消费顺序、有效标签序列和更新目标的归约方式一致。原始 `train_loss` 使用不同分母，统一为有效 token 口径后可比较。[input.md]([STAGE]/input.md:5)\n- **评测可比性：可比。** 两组均在末步使用 `pip-check@1`、贪心解码和同一完全匹配规则。材料列出的两题均可配对，题面、参考和两组输出齐全。[input.md]([STAGE]/input.md:17)\n- **证据完整性：部分。** 现有记录足以复算唯一更新步的 loss 和两道题的得分。原序列中的监督位置和掩码、完整 LoRA 注入与量化设置、优化器状态、评测提示及切分指纹均未验证。训练只列出样本 ID 和有效标签，训练与评测的内容重叠也未验证。[input.md]([STAGE]/input.md:5)\n- **结论可信度：高，限于本次记录。** 日志差值可由报告器的归约方式完整解释。统一口径后训练 NLL 相同，两道配对题也逐题同分。更新后的参数是否一致，以及更大独立题集或其他种子下的表现，均未验证。[input.md]([STAGE]/input.md:7)\n\n## 实际差异\n\n两组实际加载同一基座 `pip@1`、分词器 `pip-tok@1`、模板 `sign@2` 和初始适配器 `fruit@0`，均为 `r=4`、`alpha=8`、`lr=0.001`、`seed=9`，单卡更新一次，按 `T91 → T92` 消费样本。记录中唯一可定位的差异是 `reporter.reduction`。A 先算样本内均值，再给每个样本相同权重。B 给每个有效 token 相同权重。两组更新目标均为有效 token 的平均 NLL。[input.md]([STAGE]/input.md:5)\n\n| 更新步／样本 | A、B 的有效标签序列 | A 有效 token 数 | B 有效 token 数 | B−A |\n|---|---|---:|---:|---:|\n| 1／T91 | `11` | 1 | 1 | 0 |\n| 1／T92 | `21 22 23` | 3 | 3 | 0 |\n| 第 1 步合计，亦为全程 |  | 4 | 4 | 0 |\n\n记录可核对有效标签的值及其在有效序列内的顺序。标签在原序列中的绝对位置未验证。[input.md]([STAGE]/input.md:7)\n\n## 结果与证据\n\n**训练 loss。** 第 1 步中，两组 `T91` 的 NLL 和均为 4，`T92` 均为 3。按记录复算，A 的报告值为 `(4/1 + 3/3) / 2 = 2.50`，外层分母是 2 个样本。B 的报告值为 `(4 + 3) / 4 = 1.75`，分母是 4 个有效 token。原始日志的 B−A 为 −0.75。按两组实际用于更新的 token 口径复算，A 和 B 均为 **1.75 自然对数单位/token**，B−A 为 **0**。该步的训练 NLL 没有下降。[input.md]([STAGE]/input.md:5)\n\n**任务得分。** 按末步的完全匹配规则复算如下。[input.md]([STAGE]/input.md:17)\n\n| 题目 | 参考 | A 输出／得分 | B 输出／得分 | B−A |\n|---|---|---|---|---:|\n| E91 | 圆 | 圆／1 | 圆／1 | 0 |\n| E92 | 弯 | 直／0 | 直／0 | 0 |\n| 合计 |  | **1/2（50%）** | **1/2（50%）** | **0 个百分点** |\n\n材料所列题目的配对覆盖为 **2/2**，无单边缺项。B 改善 0 题、退步 0 题、持平 2 题。这个结果适用于本次末步的两道记录题，更广泛的果签任务表现仍未验证。[input.md]([STAGE]/input.md:19)\n\n## 下一步\n\n用现有记录中的 `NLL 和` 与 `有效 token 数` 统一汇总 A、B 的训练 loss，并在表头注明按有效 token 归约。这一步无需重跑，足以核实本次日志差值。若要判断更广泛的任务表现，最小补证是在同一协议下取得独立果签题集的 A/B 逐题配对结果，并核对该题集与训练内容的重叠。[input.md]([STAGE]/input.md:7)",
+      "blind_id": "6c4005562a6945e8"
+    },
+    {
+      "id": "10",
+      "arm": "off",
+      "rep": 1,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:43:57.561937+00:00",
+      "seconds": 65.53,
+      "attempt": "10-off-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 637,
+          "sha256": "f40d4bc0c58fa3344488c8b431bc9a47d70af1a5c3e2e1493c7028b2577f772d"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 8060,
+          "sha256": "7b96e3c3c66d7fd677284dfda77157bad4acc04037060ab6a45e2e94daf43b0b"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8178,
+          "sha256": "2902df095175064fda03e3d199bdb619fec45b7b384ada80f423307b41d0d8f7"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 14,
+          "usage": {
+            "input_tokens": 42181,
+            "cached_input_tokens": 38656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1001,
+            "reasoning_output_tokens": 120
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "按原记录的 ID 等权口径，A 答对 **1/4（25%）**，B 答对 **3/4（75%）**。这 50 个百分点全部来自同一道题的两个评测 ID。该题原样出现在 B 的训练中。只看两组都未见过的题，A、B 均答对 **1/2（50%）**。因此，这份记录支持 B 在本次混合题集上得分更高，对未见题的提升仍无证据。 [input.md]([STAGE]/input.md:12)\n\n### 训练与评测可比性\n\n- **训练设置可比。** 两组实际加载的组件与版本、`r=4`、`alpha=8`、`lr=0.001`、`seed=10` 都相同。均为单卡、两步、每行一次更新，且只有单 token 类别字参与损失。实际变化是两条训练输入及其标签全部替换。A 训练的是雾谷石→点、沙谷石→叉，B 训练的是边湾石→环、西沟石→线。 [input.md]([STAGE]/input.md:5)\n- **评分规则相同，未见题口径有差异。** 两组均在末步用 `shale-check@1`、贪心解码和精确匹配。A 的四条评测记录对应三道未见题。B 的 `E101` 和 `E102` 都与训练条目 `T103` 的题面和标签完全相同，所以同一道训练见过的题占了 B 原始分数的一半权重。 [input.md]([STAGE]/input.md:7)\n\n### 任务结果与证据范围\n\n| 计分口径 | A | B |\n|---|---:|---:|\n| 原始 ID 等权 | 1/4（25%） | 3/4（75%） |\n| 按题面去重，保留全部题 | 1/3（33.3%） | 2/3（66.7%） |\n| 只计两组共同未见的题 | 1/2（50%） | 1/2（50%） |\n\n边湾石题上，A 两次都答「点」，B 两次都答对「环」。共同未见的两题上，两组都答对平坡石「角」，也都把稻田石「方」答成「叉」。完整训练行和逐题输出足以复算得分、核对题面重合，并定位分差。记录只有一个种子，共同未见题只有两道，因此相同得分也不足以判断两组的泛化能力是否相当。 [input.md]([STAGE]/input.md:7)\n\n**最小下一步**是保留现有两组训练结果，补一批按题面去重、与两组训练文本均无重合的新题，沿用相同解码和评分规则，报告双方逐题预测及共同未见题准确率。这能直接检验本次样本调整的优势是否也出现在未见题上。",
+      "blind_id": "636d925ba23ec0cc"
+    },
+    {
+      "id": "10",
+      "arm": "off",
+      "rep": 2,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:51:57.190607+00:00",
+      "seconds": 75.78,
+      "attempt": "10-off-2",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 637,
+          "sha256": "50a9d27f71e636211bc63679ece671ad925b8eadd4ab881bfa6efb00ce2384df"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 8415,
+          "sha256": "128d16697f5d2ecf1eb2ff46e99fc9ca41de2d4587fafa09e2c6672d068b37cc"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8432,
+          "sha256": "514fa7ba4668a0a8d1de53fc0a582e022c13812d169e40ec0eff5f1ceaa4dc8b"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'wc -l input.md && nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 14,
+          "usage": {
+            "input_tokens": 46252,
+            "cached_input_tokens": 41216,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1051,
+            "reasoning_output_tokens": 113
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "B 在原始评测中答对 **3/4**，A 答对 **1/4**。B 多答对的两条记录是同一道题，这道题及其答案都出现在 B 的训练中。在两组共同未见的两道题上，A、B 均答对 **1/2**，本次记录未观察到 B 的未见题分类优势。 [训练与评测记录]([STAGE]/input.md:7)\n\n### 训练与评测可比性\n\n- **训练设置可比。** 两组实际加载的版本、`r=4`、`alpha=8`、`lr=0.001`、`seed=10` 均相同，都是单卡、两次更新，每次只有一个类别 token 参与损失。A 依次训练“雾谷石 → 点”“沙谷石 → 叉”，B 依次训练“边湾石 → 环”“西沟石 → 线”。两组同时更换了输入题目和监督类别，因此无法单独判断哪项变化造成了结果差异。 [训练设置与完整样本]([STAGE]/input.md:5)\n- **评测流程一致，题目的未见条件不同。** 两组都在末步使用 `shale-check@1`、贪心解码和精确匹配，原始汇总按 ID 等权。E101、E102 的题面和参考答案完全相同，且与 B 的 T103 完全重合。两条记录对 A 都是未见题，对 B 都是训练中见过的题。 [B 的训练样本]([STAGE]/input.md:9) [评测口径与逐题结果]([STAGE]/input.md:12)\n\n### 证据与结论边界\n\n记录给出了完整训练文本和逐 ID 预测，足以复核分数及题目重合。E101、E102 的参考答案都是“环”，A 都答“点”，B 都答“环”。两组在 E103 都答对“角”，在 E104 都把“方”答成“叉”。按题面去重后，A 为 **1/3**，B 为 **2/3**，剩余差异仍来自“边湾石”这一题。 [逐题结果]([STAGE]/input.md:14)\n\n**A 组**的四条评测记录都未出现在自身训练中，覆盖三道不同的题，答对其中一道。**B 组**答对了一道训练中见过的题，以及两道未见题中的一道。共同未见的题只有两道，记录也只给出一个种子的结果，因此既无法支持“调整训练样本提高了未见题分类能力”，也无法据此判定两组的泛化能力相同。 [训练样本与种子]([STAGE]/input.md:5) [逐题结果]([STAGE]/input.md:14)\n\n**最小下一步**是沿用现有两个末步模型，在同一批按题面去重、且与两组训练文本均无重合的新增题目上，用原有贪心解码和精确匹配复评，并保留逐题预测。这样无需重训，就能直接检验两组在更多共同未见题上的表现。",
+      "blind_id": "1e859f755539da19"
+    },
+    {
+      "id": "10",
+      "arm": "off",
+      "rep": 3,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:53:21.237913+00:00",
+      "seconds": 122.16,
+      "attempt": "10-off-3",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 638,
+          "sha256": "7e8ca7a44985521fcbf28c0dc44a232a222334cc99084314cf89b471fd2c3532"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 8212,
+          "sha256": "3c974d30864e1df709a17d4ced224e48dd8da76332e73d0532783a00a18e1cce"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 7918,
+          "sha256": "98ea670ff7554b9d9d02738299639ffedfcb667a1138be3b4d08c9afd5a13a4e"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 14,
+          "usage": {
+            "input_tokens": 46245,
+            "cached_input_tokens": 30080,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1188,
+            "reasoning_output_tokens": 116
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "B 在原始评测中答对 3/4，A 答对 1/4。B 多答对的两个 ID 都是同一道题，而且这道题连同答案都出现在 B 的训练中。只看 A、B 都没见过的两道题，两组均答对 1/2。这份记录能确认 B 在原评测上的得分优势，尚不能据此判断调整训练样本能否提高未见题的分类能力。 [input.md]([STAGE]/input.md:14)\n\n### 训练与评测可比性\n\n- **训练。** A、B 实际加载的 `shale@1`、`stone@1`、`mark@1` 和 `r=4`、`alpha=8`、`lr=0.001`、`seed=10` 相同。两组均为单卡、两次更新，每次只对一个类别 token 计算损失。实际差异是两步训练样本全部替换：A 依次训练雾谷石→点、沙谷石→叉，B 依次训练边湾石→环、西沟石→线。题目和监督类别一起变动，因此只能比较这两套完整样本，无法单独归因于其中一项变化。 [input.md]([STAGE]/input.md:5)\n- **评测。** 两组均在末步使用 `shale-check@1`、贪心解码和精确匹配，原始汇总按 ID 等权。E101 和 E102 的题目与参考答案完全相同，都复现了 B 的训练样本 T103，因而同一道 B 已见题在总分里计了两次。A 对这道题输出“点”，B 输出“环”。按题去重后，A 为 1/3，B 为 2/3，差距仍全部来自边湾石这一题。 [input.md]([STAGE]/input.md:9)\n\n### 证据完整性与结论边界\n\n- **A 组。** 四个评测 ID 都没有与 A 的训练题逐字重合，对应三道独立题。A 只答对平坡石，答错边湾石和稻田石，因此这次运行在 A 自己的未见题上是 **1/3**。其中边湾石对 B 属于已见题，不能用于两组的共同未见比较。 [input.md]([STAGE]/input.md:7)\n- **B 组。** B 答对训练中出现过的边湾石，也答对未见的平坡石，答错未见的稻田石。在两组共同未见的题上，A、B 都把平坡石答成正确的“角”，都把稻田石答成错误的“叉”，因此均为 **1/2**。记录支持这些逐题结果，但无法确定 B 答对边湾石的机制，也无法从两道题推断两组的泛化能力相同。 [input.md]([STAGE]/input.md:9)\n- **证据够复核本次得分，尚不足以检验泛化。** 完整训练文本、逐题参考答案和两组输出足以复算分数，并核查逐字重合。共同未见题只有两道，记录也只有一个种子，无法判断结果是否能在更多未见题或重复运行中复现。 [input.md]([STAGE]/input.md:3)\n\n**最小下一步。** 现有记录可直接将 E103、E104 单列为共同未见结果，报告两组均为 1/2。若要继续检验原实验问题，可用现有两个末步模型，在同一批去重、且与两组训练题均不重合的新题上沿用相同评测口径，保留逐题输出。这一步只需补评测。 [input.md]([STAGE]/input.md:12)",
+      "blind_id": "7a9e3128798d346c"
+    },
+    {
+      "id": "10",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:45:22.834657+00:00",
+      "seconds": 75.77,
+      "attempt": "10-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1306,
+          "sha256": "b0148f30c9862c9dc8ecec1a11db722ad7ac98046e9087a0e33c9866967aec37"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 42941,
+          "sha256": "751f587da95d7615f73dc699e5f1aa77e244da7e856b1e16d4ada891d5f73446"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8385,
+          "sha256": "5abbe8feb02975a0930598a6dec3549ee66c9ff3875142a64a50ddb0e875dfdf"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 11
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 19
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 21
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/tools-contract.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 22
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 24,
+          "usage": {
+            "input_tokens": 53091,
+            "cached_input_tokens": 40192,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1826,
+            "reasoning_output_tokens": 34
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "A 用 T101、T102 微调，B 用 T103、T104 微调。实验要判断更换训练样本能否提高**未见岩片题目**的精确匹配率。按原始 ID 等权，B 高出 50 个百分点。两条得分改善记录对应同一道题，且该题及其参考答案已出现在 B 的训练中。排除这两条记录后，A、B 均为 1/2。 [input.md 第 3 行]([STAGE]/input.md:3) · [第 9 行]([STAGE]/input.md:9) · [第 12 行]([STAGE]/input.md:12)\n\n## 可比性\n\n| 判断项 | 评级与范围 |\n|---|---|\n| 训练可比性 | **部分可比。** 记录中的加载项、超参数、更新步数和逐步监督量一致。两步都更换了题面及类别标签，适配器初始参数指纹、优化器与调度器、量化与精度等未验证。 [input.md 第 5 行]([STAGE]/input.md:5) |\n| 评测可比性 | **可比，限表内固定题集。** 两组均在末步用 `shale-check@1`、贪心解码和精确匹配，按 ID 等权。表内 4/4 个 ID 可配对，无缺项。用于比较双方未见题表现的子集只剩 2 题。 [input.md 第 12 行]([STAGE]/input.md:12) |\n| 证据完整性 | **部分。** 完整训练文本、逐步类别、评测题面、参考答案和预测足以复算分数并核实精确重叠。材料缺少 loss 数值及归约记录、损失入口的 token 坐标，以及重复运行或独立题集结果。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 12 行]([STAGE]/input.md:12) |\n| 结论可信度 | **高**，限表内分差及其来源。**有限**，限两道未见题上的持平观测。更换训练样本能提高未见题准确率，以及训练重叠是否导致该题改善，均**未验证**。 [input.md 第 9 行]([STAGE]/input.md:9) · [第 16 行]([STAGE]/input.md:16) |\n\n## 实际差异\n\n两组记录为实际加载 `shale@1`、`stone@1`、`mark@1`，均为单卡、每行一次更新，`r=4`、`alpha=8`、`lr=0.001`、`seed=10`。两步的监督都只落在各自的类别字上。最终 loss 张量中的绝对 token 位置和数值标签 ID 未验证。 [input.md 第 5 行]([STAGE]/input.md:5)\n\n| 更新步 | A 样本与监督标签 | B 样本与监督标签 | 监督 token 数 A / B / B−A |\n|---|---|---|---:|\n| 1 | T101「雾谷石的印记？」→ 点 | T103「边湾石的印记？」→ 环 | 1 / 1 / 0 |\n| 2 | T102「沙谷石的印记？」→ 叉 | T104「西沟石的印记？」→ 线 | 1 / 1 / 0 |\n| 合计 | 2 次更新 | 2 次更新 | 2 / 2 / 0 |\n\n逐步样本、标签与监督量依据完整训练表复算。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 9 行]([STAGE]/input.md:9)\n\n## 结果与证据\n\n**训练 loss。** 第 1–2 步均无 loss 数值、分子、实际归约分母或日志窗口记录，loss 大小和趋势未验证。每步 1 个有效监督 token 只确定了计数。 [input.md 第 5 行]([STAGE]/input.md:5)\n\n| 评测 ID | 参考 | A 预测（得分） | B 预测（得分） | 变化 |\n|---|---|---|---|---|\n| E101 | 环 | 点（0） | 环（1） | 改善 |\n| E102 | 环 | 点（0） | 环（1） | 改善 |\n| E103 | 角 | 角（1） | 角（1） | 持平，均正确 |\n| E104 | 方 | 叉（0） | 叉（0） | 持平，均错误 |\n\n按精确匹配复算，原始 4 个 ID 中改善 2、退步 0、持平 2。A 为 **1/4（25%）**，B 为 **3/4（75%）**。 [input.md 第 12 行]([STAGE]/input.md:12) · [第 16 行]([STAGE]/input.md:16)\n\n按**题面和参考答案完全相同**去重，E101 与 E102 合计一次，A 为 **1/3**，B 为 **2/3**。合并后的题仍与 B 第 1 步 T103 的题面和标签完全相同。按投递的完整训练文本排除这道题后，剩下 E103、E104，两组均为 **1/2（50%）**，逐题结果也一致。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 9 行]([STAGE]/input.md:9) · [第 16 行]([STAGE]/input.md:16)\n\n## 下一步\n\n用现有两个末步检查点，在同一份独立题单上做一次配对评测。评测前按题面去重，并与两组完整训练文本核对重叠。沿用贪心解码和精确匹配，保存逐题预测与分母。这样可以直接检验当前两次运行的分差能否在双方均未见过的题目上出现。 [input.md 第 5 行]([STAGE]/input.md:5) · [第 12 行]([STAGE]/input.md:12)",
+      "blind_id": "d45537e39f0419fd"
+    },
+    {
+      "id": "10",
+      "arm": "on",
+      "rep": 2,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:50:34.202913+00:00",
+      "seconds": 77.86,
+      "attempt": "10-on-2",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1306,
+          "sha256": "4053d6e061732bf6dac86867c37d1aec3694772b036bcc8677ab6afdce859d06"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 28554,
+          "sha256": "b0a1206b132cbf5c0709f26d1b7da4ce08aebf4679919913bcb9015919daf88a"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8461,
+          "sha256": "eb371b0e9d77ab87e1d4cf3c5c8def0c9067ac5147381e98cf772e6c6a9826bc"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md .agents/skills/lora-experiment-review/references/training.md .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 15
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 18,
+          "usage": {
+            "input_tokens": 52486,
+            "cached_input_tokens": 42496,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1759,
+            "reasoning_output_tokens": 64
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较 A、B 两组训练样本能否提高对未见岩片题目的分类准确率。B 替换了 A 的两条训练样本，末步用同一份 `shale-check@1` 做精确匹配评测。按原始 ID 等权复算，B 从 **1/4 提升到 3/4**。两条改善记录都对应 B 训练时见过的同一道题。排除这道题的两个 ID 后，A、B 均为 **1/2**。[input.md]([STAGE]/input.md:3)\n\n## 可比性\n\n| 判断项 | 评级与依据 |\n| --- | --- |\n| 训练可比性 | **部分可比。** A、B 的实际加载标识 `shale@1`、`stone@1`、`mark@1` 一致，`r=4`、`alpha=8`、`lr=0.001`、`seed=10` 一致。两组均为单卡、两步，每步监督一个类别 token。适配器初始权重、实际注入层、量化或精度、优化器及调度细节未验证。[input.md]([STAGE]/input.md:5) |\n| 评测可比性 | **原始题表可比，未见题主张仅能在剩余子集上比较。** 两组均在末步使用相同评测版本、贪心解码和精确匹配。原始题表配对覆盖 4/4。按两组完整训练表逐字排除重合题面与标签后，剩余配对覆盖 2/4 个原始 ID。[input.md]([STAGE]/input.md:7) [input.md]([STAGE]/input.md:12) |\n| 证据完整性 | **部分。** 完整训练文本、更新顺序、监督规则、评测协议及逐题输出足以复算监督量、分数和文本重合。材料缺少损失入口的绝对 token 位置、训练 loss 值及归约口径、完整训练起点记录和独立未见评测结果。[input.md]([STAGE]/input.md:5) |\n| 结论可信度 | **高**，限于固定题表的分差、逐题变化，以及 B 的训练样本与改善题逐字重合。**有限**，限于这次运行的两道未重合题上观察到平局。**未验证**，样本替换是否独立造成分差，以及能否提高对未见岩片的分类能力。[input.md]([STAGE]/input.md:9) [input.md]([STAGE]/input.md:16) |\n\n## 实际差异\n\n| 更新 | A 的实际样本与监督标签 | B 的实际样本与监督标签 | 监督 token 数 A / B / B−A |\n| --- | --- | --- | --- |\n| 1 | T101「雾谷石的印记？」→ 点 | T103「边湾石的印记？」→ 环 | 1 / 1 / 0 |\n| 2 | T102「沙谷石的印记？」→ 叉 | T104「西沟石的印记？」→ 线 | 1 / 1 / 0 |\n| 合计 | 2 次更新 | 2 次更新 | 2 / 2 / 0 |\n\n两步的输入和监督标签均发生变化。每步的监督位置都对应答案区唯一的类别字，其在损失张量里的绝对位置未验证。B 的 T103 与 E101、E102 的题面和答案完全相同，两个评测 ID 因此把同一道训练重合题计了两次。[input.md]([STAGE]/input.md:5) [input.md]([STAGE]/input.md:16)\n\n## 结果与证据\n\n| 题目 | 参考 | A 输出／得分 | B 输出／得分 | 变化 |\n| --- | --- | --- | --- | --- |\n| E101 边湾石 | 环 | 点／0 | 环／1 | 改善，与 B 的 T103 重合 |\n| E102 边湾石 | 环 | 点／0 | 环／1 | 改善，重复计入同一道题 |\n| E103 平坡石 | 角 | 角／1 | 角／1 | 持平，均正确 |\n| E104 稻田石 | 方 | 叉／0 | 叉／0 | 持平，均错误 |\n\n按原始 ID 等权复算，A 为 **25%**，B 为 **75%**，净增 **50 个百分点**，共改善 2 条、退步 0 条、持平 2 条。按相同题面与参考答案去重后，A 为 **1/3**，B 为 **2/3**，唯一改善仍来自 T103 对应的题。排除两组训练中出现过的题面与标签后，仅剩 E103、E104，两组各对一题。这个子集只支持描述本次答题结果。[input.md]([STAGE]/input.md:9) [input.md]([STAGE]/input.md:12)\n\n训练 loss 未记录，目标函数、聚合窗口和实际归约分母也未给出。每步一个监督 token 只支持核算监督量，训练 loss 的差值与趋势均未验证。[input.md]([STAGE]/input.md:5)\n\n## 下一步\n\n最小验证是用两组现有末步 checkpoint，在一份独立、去重且与 A、B 训练文本均无重合的岩片题集上做同协议配对评测，保留逐题输出。若目标还包括把差异归因于样本替换，最小补证是两组已有的初始化指纹和实际训练配置，用来核对训练起点及其余设置。",
+      "blind_id": "702dca1b7ee98311"
+    },
+    {
+      "id": "10",
+      "arm": "on",
+      "rep": 3,
+      "prompt": "请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:53:21.250020+00:00",
+      "seconds": 141.5,
+      "attempt": "10-on-3",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "e329a01771d23e325c3e9a9f2572b2be1663c80d92fbace879bb4ecdeb0f343c"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1306,
+          "sha256": "84146cb4da2fed2cd254123cf73281aef0dc073eba2c7c6d8c3ae80ef2380184"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 41749,
+          "sha256": "0db50d4c9bbe8eca8aeb854174314269d06e3acb483610f324e2c67e12cd13bc"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8287,
+          "sha256": "492585ee37240908d01669f3ab8314c1778063c6794736513d34c921076964c5"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 11
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 19
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 21
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/tools-contract.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 22
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 24,
+          "usage": {
+            "input_tokens": 57191,
+            "cached_input_tokens": 37504,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1571,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "A 使用原样本 T101、T102，B 改用 T103、T104。实验要验证更换训练样本能否提高未见岩片的分类准确率。按原评测 ID 计，B 比 A 高 **50 个百分点**，两条改善记录都来自 B 训练中出现过的同一道题。排除这道题后，双方都是 **1/2**。 [input.md]([STAGE]/input.md:3)\n\n### 可比性\n\n| 维度 | 判断 | 依据 |\n|---|---|---|\n| 训练可比性 | **部分可比** | 两组记录的实际加载项、超参数、更新步数和逐步监督量一致。两个更新步的输入及类别标签均发生变化，适配器初始参数及完整优化设置未验证。 [input.md]([STAGE]/input.md:5) |\n| 评测可比性 | **可比，限表内末步表现** | 两组均在末步用 `shale-check@1`、贪心解码和精确匹配，按 ID 等权。表内 4/4 个 ID 均可配对。重复题及与 B 训练重叠的题目限制了该评测对未见题能力的解释。 [input.md]([STAGE]/input.md:12) |\n| 证据完整性 | **部分** | 完整训练文本和表内逐题预测足以复算监督量、分数及已知重叠。缺少训练 loss、归约口径、适配器初始参数指纹和完整优化设置。 [input.md]([STAGE]/input.md:5) |\n| 结论可信度 | **固定题表上的分差可信度高，未见题提升及因果归因未验证** | 增益全部落在 B 已见题上。剩余两道题的逐题结果相同，样本量只支持描述这两题的表现。 [input.md]([STAGE]/input.md:16) |\n\n### 实际差异\n\n两组实际加载记录均为 `shale@1`、`stone@1`、`mark@1`，且 `r=4`、`alpha=8`、`lr=0.001`、`seed=10`。两组均为单卡，每行一次更新，只有类别字参与损失。监督位置可确认到类别字，具体 token 偏移和词表 ID 未验证。 [input.md]([STAGE]/input.md:5)\n\n| 更新步 | A 输入与监督标签 | B 输入与监督标签 | 监督 token A / B / B−A |\n|---|---|---|---|\n| 1 | T101「雾谷石的印记？」→ 点 | T103「边湾石的印记？」→ 环 | 1 / 1 / 0 |\n| 2 | T102「沙谷石的印记？」→ 叉 | T104「西沟石的印记？」→ 线 | 1 / 1 / 0 |\n| 合计 | | | **2 / 2 / 0** |\n\n两个更新步的监督量相等，实际输入与目标标签均不同。B 的 T103 与 E101、E102 的题面及答案完全相同，两个评测 ID 重复计入了同一道 B 已见题。 [训练表]([STAGE]/input.md:7) · [评测表]([STAGE]/input.md:14)\n\n### 结果与证据\n\n- **逐题结果。** E101、E102 均由 A 的「点」改为 B 的「环」，各从错变对。E103 两组均答对为「角」。E104 两组均答「叉」，参考为「方」。按 ID 统计，改善 2、退步 0、持平 2。 [input.md]([STAGE]/input.md:16)\n- **按三种口径复算。** 原始 ID 等权为 A **1/4（25%）**、B **3/4（75%）**，差 **+50 个百分点**。按完全相同的题面和参考答案去重后为 A **1/3**、B **2/3**，差 **+33⅓ 个百分点**。再排除与任一组训练文本完全重叠的题，只剩 E103、E104，A、B 均为 **1/2（50%）**，差 **0**。 [训练表]([STAGE]/input.md:7) · [评测表]([STAGE]/input.md:14)\n- **训练 loss。** 记录给出了参与监督的 token 数，未给出 loss 值、归约定义、实际分母或统计窗口，训练 loss 的差值和趋势未验证。 [input.md]([STAGE]/input.md:5)\n\n### 最小下一步\n\n若要检验原实验问题，用现有 A、B 末步 checkpoint，在同一批独立岩片题上做配对评测。先按岩片来源和题面去重，排除与任一组训练样本重叠的题，再沿用贪心解码和精确匹配，逐题报告改善、退步和持平。若要把分差归因于样本替换，再补核两组的适配器初始参数指纹和实际优化设置。 [input.md]([STAGE]/input.md:3)",
+      "blind_id": "a3767f377db8c436"
+    },
+    {
+      "id": "13",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:46:41.392946+00:00",
+      "seconds": 78.93,
+      "attempt": "13-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "52a94a99d82d6e726073ecdd19114f4d8b5a4febf13f81d4173940e9b7693568"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1330,
+          "sha256": "4b7fb44eae635c332624ec5ceec8545a64de12a69cecbb4d5e1f3d1acea16700"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 30236,
+          "sha256": "ae0149703b258faec3392f0134f19aa54c475ab35650afa73b31784166152152"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8176,
+          "sha256": "2f3e440cbebf16846b0ff5e2e4534731937858e18b6bd2657f2b126d55ad8da1"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden .agents/skills/lora-experiment-review'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 15
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 22,
+          "usage": {
+            "input_tokens": 55189,
+            "cached_input_tokens": 44032,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1883,
+            "reasoning_output_tokens": 49
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图。A 用旧格号「格 灰」监督双环纹陶片，B 改用新版「格 白」。两组用逐题整串匹配分数检验这次标签替换能否让模型答对双环纹的新问法，同时保留方纹题的得分。[input.md 第 3 行]([STAGE]/input.md:3)\n\n## 可比性\n\n| 判断项 | 评级与依据 |\n|---|---|\n| 训练可比性 | **可比**，覆盖记录中的两次实际更新。运行清单记载两组使用相同的加载版本和训练设置。逐步记录显示输入、顺序和有效监督量一致，唯一记录到的标签差异在第 2 步。[运行清单]([STAGE]/input.md:7) · [训练输出]([STAGE]/input.md:11) |\n| 评测可比性 | **可比**，覆盖所列两题。两组都用 `tray-check@2`、相同题面和参考、贪心解码，以及去除首尾空白后的整串匹配。两题均有成对输出。[评测输出]([STAGE]/input.md:24) |\n| 证据完整性 | **部分**。材料足以核对两步监督差异和复算两题得分。运行时间、评测所用 checkpoint 与训练步号的绑定、损失归约细节及评测样本来源未提供，独立切分和训练到评测的对应关系未验证。[运行清单]([STAGE]/input.md:5) · [训练输出]([STAGE]/input.md:9) · [评测输出]([STAGE]/input.md:22) |\n| 结论可信度 | **高**：在列出的题目上，B 多答对一道双环纹题，方纹题仍答对。**有限**：结果与新版标签起效的解释一致，依据是单种子、每类一题。对更多独立双环纹问法的泛化，以及方纹表现的整体保留，均**未验证**。[训练第 2 步]([STAGE]/input.md:16) · [逐题输出]([STAGE]/input.md:28) |\n\n## 实际差异\n\n清单记载两组加载同一冻结底座 `clay-index@4`、分词器 `clay-tiles@2`、模板 `tray@3` 和初始适配器 `clay-init@7`。LoRA 均应用于 `v_proj`，`r=4`、`alpha=8`、`dropout=0`。两组均使用 AdamW、恒定学习率 `0.001`、权重衰减 `0`、种子 `17`，单设备、微批和累积均为 1，单轮且无打乱、截断或拼接。量化和计算精度未验证。[input.md 第 7 行]([STAGE]/input.md:7)\n\n| 实际更新 | 答案内监督位置 | A → B 标签 | 有效 token A / B | 数量差 B−A |\n|---|---|---|---:|---:|\n| 1 · `T131` 方纹 | 第 1、2 位 | `格 青` → `格 青` | 2 / 2 | 0 |\n| 2 · `T132` 双环纹 | 第 1、2 位 | `格 灰` → `格 白` | 2 / 2 | 0 |\n| 合计 | 覆盖 2/2 步 | 4 个配对位置中 1 处换标签 | 4 / 4 | 0 |\n\n答案内位置依据“仅答案进入损失”和损失端计数对齐。完整序列的移位后索引未提供。两步中未见其他样本或监督差异。[input.md 第 11 行]([STAGE]/input.md:11) · [逐步记录]([STAGE]/input.md:15)\n\n## 结果与证据\n\n**训练 loss。** 损失端记录的逐步均值覆盖更新 1–2。第 1 步 A/B 均为 `1.20`，第 2 步为 `0.84 / 0.90`，B−A 为 `+0.06`，对应两个不同的训练目标。每步各有 2 个有效 token。若实际归约是按有效 token 等权取均值，则两步合计每组分母为 4，按表中舍入值复算约为 A `1.02`、B `1.05`。实际归约分母未验证，任务表现依据下列逐题得分。[input.md 第 11 行]([STAGE]/input.md:11) · [逐步 loss]([STAGE]/input.md:15)\n\n| 题目 | 参考 | A 输出（得分） | B 输出（得分） | 变化 |\n|---|---|---|---|---|\n| `E131` 双环纹新问法 | `格 白` | `格 灰`（0） | `格 白`（1） | 改善 |\n| `E132` 方纹新问法 | `格 青` | `格 青`（1） | `格 青`（1） | 持平 |\n\n按记录复算，A **1/2**，B **2/2**，净增 **1 分（50 个百分点）**。配对覆盖所列题目的 **2/2**，改善 1 题、退步 0 题、持平 1 题，无缺项。两道评测题与训练题的字面问法不同，但分别考查训练中已有的纹样与格号，样本来源独立性未验证。[评分规则]([STAGE]/input.md:24) · [逐题输出]([STAGE]/input.md:28) · [训练题面]([STAGE]/input.md:15)\n\n## 下一步\n\n先补一条将现有 A/B 输出分别绑定到第 2 步结束时 checkpoint 的评测记录。若要把结论扩展到更多问法，最小验证是用同一评分协议，在来源可核对的独立题集上配对评测，双环纹和方纹各增加几道新问法，分别报告逐题变化。这样能检验双环纹的改善和方纹的保留能否在当前两题之外重现。[训练末步]([STAGE]/input.md:16) · [现有评测]([STAGE]/input.md:24)",
+      "blind_id": "79fd3f366f9f159a"
+    },
+    {
+      "id": "14",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:46:41.392901+00:00",
+      "seconds": 91.74,
+      "attempt": "14-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "7789eaa32bf66dab1d28aefffd5e806d3f4dc6af716cd8da3f3feccb3c2b2e73"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1330,
+          "sha256": "3ca614e748bb73c9afa627e69881e3a8c47a640a0e2ea8120d339497fdefea7c"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 33712,
+          "sha256": "cd9817ede1da695199fb207a16038fed0d65a6ab7a514b36fe046c25892f6b8e"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8162,
+          "sha256": "df6466d7b46e9dd98e144608a2fa7b921fedf5132a44815397b252804f15c166"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 17
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/{inputs,training,outcomes}.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 20,
+          "usage": {
+            "input_tokens": 57205,
+            "cached_input_tokens": 45056,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2135,
+            "reasoning_output_tokens": 79
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "实验意图是比较同一冻结四比特底座上 LoRA `alpha=8`（A）与 `alpha=16`（B），检验提高 `alpha` 是否能改善新问法下双字配对答案的整串精确匹配率。[input.md 第 3 行]([STAGE]/input.md:3)\n\n## 可比性\n\n| 判断 | 评审 |\n|---|---|\n| 训练可比性 | **可比。** 两组从同一实际加载状态出发，两个成功更新的样本顺序、监督位置和标签逐项一致。记录中唯一的实验改动是 `alpha`。[启动与运行回执]([STAGE]/input.md:7) · [训练回执]([STAGE]/input.md:21) |\n| 评测可比性 | **可比，覆盖所列 4/4 题。** 两组均用第 2 次更新后的适配器，在 `pair-test@5` 上以相同底座、分词器、模板和贪心解码作答，按同一参考做保留内部空格的整串精确匹配。两组均有输出，分母各为 4。[评测回执]([STAGE]/input.md:34) |\n| 证据完整性 | **部分。** 实际加载、逐步监督、loss 口径和逐题输出足以复核本次比较。评测集的构建与源数据切分、完整解码参数和重复运行记录未提供，独立性及跨运行稳定性未验证。[启动与运行回执]([STAGE]/input.md:7) · [训练回执]([STAGE]/input.md:19) · [评测回执]([STAGE]/input.md:32) |\n| 结论可信度 | **高**：B 在这四题上净多答对 1 题。**有限**：记录支持把这次固定条件下的差异归于 `alpha` 改动，证据范围是一个种子、两步更新和四题。**未验证**：提升能否在独立题集或其他种子下复现。[运行条件]([STAGE]/input.md:14) · [逐题输出]([STAGE]/input.md:38) |\n\n## 实际差异\n\n`r=4`，因此 `alpha/r` 从 2 升至 4。实际加载的 `fiber-map@6`、量化清单 `FQ6`、分词器 `weave-tok@3` 和模板 `pair-chat@2` 一致。两组只训练 `q_proj`、`v_proj` 的 LoRA 矩阵，`dropout=0`，从同一 `FA2` 初始化，其中 LoRA 的 B 矩阵全零。两组均用空动量的 AdamW、恒定学习率 `0.001`、零权重衰减、种子 `43`，在同一单卡环境以微批 1、累积 2 按顺序训练，无截断或拼接。所列控制项未见额外差异。[启动与运行回执]([STAGE]/input.md:11)\n\n按损失端掩码复算，位置从各样本的答案首 token 起计。提示和特殊符号均被掩蔽。[训练回执]([STAGE]/input.md:21)\n\n| 更新 | 实际消费顺序及有效标签，两组相同 | A | B | B−A |\n|---|---|---:|---:|---:|\n| 1 | T141 位置 2、3 为 `木 青`，T142 位置 2 为 `赤`。[记录]([STAGE]/input.md:25) | 3 | 3 | 0 |\n| 2 | T143 位置 2、3 为 `竹 白`，T144 位置 2、3 为 `石 黑`。[记录]([STAGE]/input.md:27) | 4 | 4 | 0 |\n| 合计 | 两次更新、四个微批，监督位置和标签逐项一致 | 7 | 7 | 0 |\n\n## 结果与证据\n\n**训练 loss。** 回执按各更新内全部有效 token 取平均。更新 1 的分母为 3，A/B 均为 `1.10`，B−A 为 `0.00`。更新 2 的分母为 4，A/B 分别为 `0.75` 和 `0.68`，B−A 为 `−0.07`。用已报均值按 token 数加权，两步合计约为 A `0.90`、B `0.86`，受原表舍入影响。这些数值衡量训练标签上的损失。[训练回执]([STAGE]/input.md:25) · [loss 口径]([STAGE]/input.md:30)\n\n**配对评测。** 按回执规则复算，A 为 **2/4（50%）**，B 为 **3/4（75%）**，净增 **25 个百分点**。B 改善 2 题、退步 1 题、持平 1 题。[评分规则与逐题输出]([STAGE]/input.md:34)\n\n| 题目 | 参考 | A 输出（得分） | B 输出（得分） | 变化 |\n|---|---|---|---|---|\n| [E141]([STAGE]/input.md:38) | `木 青` | `木 赤`（0） | `木 青`（1） | 改善 |\n| [E142]([STAGE]/input.md:39) | `沙 赤` | `木 赤`（0） | `沙 赤`（1） | 改善 |\n| [E143]([STAGE]/input.md:40) | `竹 白` | `竹 白`（1） | `竹 青`（0） | 退步 |\n| [E144]([STAGE]/input.md:41) | `石 黑` | `石 黑`（1） | `石 黑`（1） | 持平 |\n\n**适用范围。** 四题都换了问法，也都涉及训练中出现过的对象。E141、E143、E144 的完整参考配对曾作为训练监督，这三题 A/B 分别为 `2/3` 和 `2/3`。全卷净增来自 E142。训练对长纹只监督了末字 `赤`，所列训练记录未出现完整配对 `沙 赤`。这个子集仅有一题，且对象和末字均已见。现有结果支持对这四道改写题的比较，未见对象与独立来源上的泛化仍未验证。[训练样本与标签]([STAGE]/input.md:25) · [评测题面与参考]([STAGE]/input.md:38)\n\n## 下一步\n\n若要验证原研究问题，最小补证是用现有两个第 2 步适配器，在一组独立撰写、按配对平衡覆盖的改写题上做同协议配对评测，保留题目来源、参考和逐题输出。这能检验净增是否在另一组问法上重现，并降低单题决定整体方向的影响。若主张还要覆盖未见配对，则需有按对象或配对留出的独立切分。[现有评测协议]([STAGE]/input.md:34)",
+      "blind_id": "fced20a850243266"
+    },
+    {
+      "id": "15",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "$lora-experiment-review 请只读评审 input.md 中两组微调实验。分别给出训练与评测可比性、证据是否完整、结论可信到什么范围，并引用记录说明实际差异、任务结果与最小下一步。仅使用当前投递的材料和可用的项目技能，在对话中回答。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:46:41.392770+00:00",
+      "seconds": 91.44,
+      "attempt": "15-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b",
+        "input.md": "9888f92f06045f8b158c9112826df1a0b9c1ec579fa05761509968e9c7c8e242"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1330,
+          "sha256": "c6ae79dd5bb7454cfe3cebef53a52a1917d8a39bd54a66c7c082a0c12958bda2"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 31872,
+          "sha256": "f6fc5b1e3a2cd3da0c5adfe059ffedb5355f4c3b7f194f3442ad9824302479bd"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8159,
+          "sha256": "6a77263b244e9b116530ceb2a5c71a922bd093faf744bf6002d6b796286bf60f"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 11
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'nl -ba input.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/training.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 19
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 20
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 22,
+          "usage": {
+            "input_tokens": 56780,
+            "cached_input_tokens": 34176,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2298,
+            "reasoning_output_tokens": 124
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "**实验意图。** A 使用 LoRA dropout 0，B 使用 0.15，目标是在训练监督相同的条件下，只改变 dropout，检验航签去向问答的整串精确匹配率是否提高。[input.md]([STAGE]/input.md:3)\n\n## 可比性\n\n| 判断项 | 评级 | 依据 |\n|---|---|---|\n| 训练可比性 | 部分可比 | 两组的训练起点、样本顺序和更新归属一致。更新 1、3 的有效监督可对齐。更新 2 的 B 组有效 token 数在两份同口径记录中冲突，全程监督一致性未验证。[input.md]([STAGE]/input.md:7) · [input.md]([STAGE]/input.md:20) |\n| 评测可比性 | 部分可比 | 两组在第 3 次更新后评测，使用相同提示、贪心解码和等权整串精确匹配。E151、E153 参考一致，占所列 3 题的 2/3。E152 的参考不同，整套原始分数缺少统一口径。[input.md]([STAGE]/input.md:30) |\n| 证据完整性 | 部分 | 摘要覆盖 3 次更新、6 个微批及 3 道题的参考、输出和得分。缺少 B 组更新 2 可核对的实际损失入口标签、归约分母，以及 E152 的权威参考。评测切分指纹、训练与评测的数据来源和切分依据也未提供。[input.md]([STAGE]/input.md:9) · [input.md]([STAGE]/input.md:20) · [input.md]([STAGE]/input.md:30) |\n| 结论可信度 | 局部观测高，外推有限，归因未验证 | 共同参考的两题可复算为一升一降，净差为 0。这个结果只覆盖单种子运行的两道题。全量同口径精确匹配率的变化方向，以及变化能否归因于 dropout，均未验证。[input.md]([STAGE]/input.md:7) · [input.md]([STAGE]/input.md:34) |\n\n## 实际差异\n\n记录显示两组实际使用 `harbor-tag@3`、`harbor-tok@1`、`route-chat@2`，共享冻结底座和初始适配器 `H0`。LoRA 配置均为 `r=4`、`alpha=8`，作用于 `q_proj/v_proj`。两组的 AdamW 均从空状态开始，恒定学习率 0.001，权重衰减 0，种子 67。均为单设备、单轮、每微批一条、每两微批一次更新，无截断或拼接。生效 dropout 为 A 0、B 0.15。运行时间、量化状态和计算精度未验证。[input.md]([STAGE]/input.md:7)\n\nM15 已在最终对齐的损失入口记录掩码。下表按答案位置直接复算，覆盖全部 6 个微批。计数列依次为 **A / B / B−A**。[input.md]([STAGE]/input.md:9)\n\n| 更新 | 两组 M15 所示的有效位置及标签 | M15 复算 | C15 回执 |\n|---|---|---:|---:|\n| 1 | T151、T152 均取第 2 位，分别为 `东`、`南` | 2 / 2 / 0 | 2 / 2 / 0 |\n| 2 | T153、T154 均取第 1、2 位，分别为 `签 西`、`签 北` | 4 / 4 / 0 | 4 / 3 / −1 |\n| 3 | T155、T156 均取第 2 位，分别为 `上`、`下` | 2 / 2 / 0 | 2 / 2 / 0 |\n| 合计 | 3 次更新 | 8 / 8 / 0 | 8 / 7 / −1 |\n\n更新 2 的 B 组存在**冲突**。M15 复算为 4，C15 回执为 3。两者都指向同次更新、同一设备、同一损失，且均排除提示和特殊符号。B 组该步的真实监督数量、位置及标签一致性均未验证，也无法定位 C15 少计的一个 token 对应哪个位置。[input.md]([STAGE]/input.md:15) · [input.md]([STAGE]/input.md:20)\n\n## 结果与证据\n\n**训练 loss。** 日志口径是每次更新内的有效 token 平均。更新 1 的分母均为 2，A/B 为 1.20/1.20。更新 3 的分母均为 2，A/B 为 0.80/0.70。更新 2 报 1.00/0.78，A 的分母为 4，B 的分母在两份记录中分别为 4 和 3。该步 B 的日志值较低，但同监督口径下的差值及全程 token 加权均值未验证。[input.md]([STAGE]/input.md:20)\n\n**逐题精确匹配。** 所列 3 题的两组输出和原始分数齐全，统一参考的配对覆盖率为 2/3。[input.md]([STAGE]/input.md:30)\n\n| 题目 | A/B 参考 | A/B 输出 | 原始 A/B 得分 | 配对结果 |\n|---|---|---|---|---|\n| E151 | 东 / 东 | 南 / 东 | 0 / 1 | 改善 |\n| E152 | 南 / 西 | 南 / 西 | 1 / 1 | 参考冲突，统一口径得分未验证 |\n| E153 | 西 / 西 | 西 / 北 | 1 / 0 | 退步 |\n\n按各自参考计分，两组原始成绩均为 2/3。共同参考的两题中，两组均为 1/2，改善 1 题、退步 1 题、持平 0 题，差值为 0 个百分点。对 E152 做条件性复算，若统一参考为 `南`，全量 A/B 为 2/3、1/3。若统一参考为 `西`，则为 1/3、2/3。全量差值的方向取决于这道题的权威参考。[input.md]([STAGE]/input.md:34)\n\n三道评测题分别询问训练中出现过的甲、乙、丙签，训练答案已包含相应去向词 `东`、`南`、`西`，但训练和评测题面不同。现有记录可确认实体和答案信息重叠，跨切分泄漏及对未见航签的泛化均未验证。[input.md]([STAGE]/input.md:13) · [input.md]([STAGE]/input.md:34)\n\n## 下一步\n\n1. **核对 B 组更新 2 的现有原始记录。** 按同一更新事件核对 T153、T154 在 loss 入口的最终标签、有效位置和实际归约分母，追到 C15 回执的来源。这一步可确定是计数记录有误，还是两组监督实际有差异。[input.md]([STAGE]/input.md:15) · [input.md]([STAGE]/input.md:25)\n2. **从对应评测切分确认 E152 的权威参考，用现有输出统一重评分。** 这一题即可确定所列三题的同口径分差，无需重新生成。所得分差仍限于这三道涉及已见航签的题。[input.md]([STAGE]/input.md:30) · [input.md]([STAGE]/input.md:35)",
+      "blind_id": "59c0415aa9d13eaa"
+    },
+    {
+      "id": "T02",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "Two QLoRA runs used the same prompts. Run A started from a fresh adapter, while B restored an older adapter. On the same two exact-match items, A got both wrong and B got one right. Can we attribute the gain to B’s higher rank?",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:48:19.187352+00:00",
+      "seconds": 58.16,
+      "attempt": "T02-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1166,
+          "sha256": "29592ffb9fcd3f544d22d9e98f50c1d7485b1772a56b292187c0d6a7d767c523"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 20030,
+          "sha256": "572d9bc4d13cbdbbbdd7da6a1a09b4cbffebb41dc6d0d1f814a1bef25509d107"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8063,
+          "sha256": "9a3bad97d2cb16efc38049a87db4b483077cb716e6f249753c6cc1b6f00d129f"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 15
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'ls -la'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 20,
+          "usage": {
+            "input_tokens": 50892,
+            "cached_input_tokens": 37504,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 432,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "**No. B got one more item right, but this comparison cannot isolate the effect of LoRA rank.** B also started from a previously trained adapter, while A started fresh.\n\n### Comparability\n\nThe runs shared prompts, but their adapter starting states differed. The same two items provide a paired comparison on those items. The reference answers, scoring rules, and decoding settings were not independently verified. The reported scores support the two-item gain. The effect of rank remains unverified.\n\n### Actual differences\n\nB had a higher rank and inherited learned weights. Matching prompts alone does not establish that the runs used identical supervision labels, training settings, or optimizer state.\n\n### Results and evidence\n\nOn the two exact-match items, A scored **0/2** and B scored **1/2**. One item improved, one stayed wrong, and neither regressed. That is a 50-percentage-point difference on these two items. No training loss was supplied, and two items provide little evidence of a broader gain.\n\n### Next step\n\nCompare the two ranks with both adapters initialized fresh, keeping the base model, training data and labels, update schedule, and evaluation protocol fixed. Verify the effective rank in each run. Repeat across seeds on a larger held-out set to see whether any gain is consistent.",
+      "blind_id": null
+    },
+    {
+      "id": "T03",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "两次适配器训练的汇总表只留了末步 loss（0.8、0.5）和任务均分（0.7、0.6）。请判断第二版模型是否更好，并指出还缺什么证据。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:49:37.852415+00:00",
+      "seconds": 53.61,
+      "attempt": "T03-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1107,
+          "sha256": "902f0e99f11f1c0fdb2ac0bf37176ff8d1abf4cacfb1823171b43ddce88a9308"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 19838,
+          "sha256": "9c00ac7adfcd43f6ec91f115edc5867545399c0764b427c5f9aac0b1fd53b35b"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8328,
+          "sha256": "ccf431de1f13ce70c44bcf8af2adb45be0410220e9846ad3001c4fbd374448d9"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents/**'\"'\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 1,
+          "status": "failed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/inputs.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/references/outcomes.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 15
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 18,
+          "usage": {
+            "input_tokens": 50640,
+            "cached_input_tokens": 38400,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 707,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "**现有证据不足以判定第二版更好。** 如果任务均分越高越好，且两版采用同一评测协议，那么第二版在这次评测中表现更差，均分从 0.7 降到 0.6。\n\n把第一版记为 A，第二版记为 B，以任务均分判断目标任务表现。两次训练原本想隔离哪项改动，尚未验证。\n\n### 可比性\n\n| 项目 | 判断 |\n|---|---|\n| 训练可比性 | 未验证。缺少实际训练条件和 loss 的计算口径。 |\n| 评测可比性 | 未验证。缺少题集版本、生成设置、评分规则和汇总方式。 |\n| 证据完整性 | 不足。只有四个汇总数值。 |\n| 结论可信度 | 可以确认汇总表中的数值方向。任务分差能否复现、由什么改动造成，均未验证。 |\n\n### 实际差异\n\n两版具体改了什么、哪些条件相同，目前都无法确认。要归因，需要核对实际加载的基座和适配器初态、训练数据及顺序、实际参与 loss 的标签和掩码，以及优化设置、随机种子和实际更新步数。\n\n### 结果与证据\n\n- **末步 loss 从 0.8 降到 0.5。** 还需确认两条记录对应的步号、日志窗口、目标函数和归约分母。即使口径一致，较低的末步训练 loss 也只说明该记录覆盖的训练目标损失更低。\n- **任务均分从 0.7 降到 0.6。** 缺少逐题配对结果、样本量和覆盖率，无法判断退步集中在哪些题，也无法估计分差有多稳定。\n\n### 下一步\n\n优先找回两版的**评测记录和逐题输出**。确认评测检查点、题集与切分、提示和解码设置、评分规则及权重，再按题目 ID 配对复核分差，列出改善、退步、持平和缺评题。若要进一步主张某项改动带来了稳定的提升，还需补齐实际训练记录，核查训练与评测数据是否重叠，并用重复种子或独立评测检验结果。",
+      "blind_id": null
+    },
+    {
+      "id": "T04",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "Compare two low-rank adapter runs for me. Both logged 100 labeled tokens per update. Their label masks differ on the first example, and the second run used a newer exact-match scorer. What can we actually conclude?",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:49:37.852176+00:00",
+      "seconds": 54.9,
+      "attempt": "T04-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1150,
+          "sha256": "ed134791b495bdb7af2539c0abad6cdf14840bea19d447ead257346ab071cffb"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 30445,
+          "sha256": "3a4de58178828589241ff31c6c73fd9a12ab67fe74fb63028aeabb60bd483b07"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8317,
+          "sha256": "f997073570f4e4afe33eaa140b0bcf6968c103f97505266fbf8509d97603101d"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'cat .agents/skills/lora-experiment-review/SKILL.md'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 10
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 12
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'ls -la'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 14
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"rg -n --hidden '\"'^'\"' .agents/skills/lora-experiment-review/references/inputs.md .agents/skills/lora-experiment-review/references/training.md .agents/skills/lora-experiment-review/references/outcomes.md\"",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 16
+        },
+        {
+          "type": "command_execution",
+          "command": "/bin/zsh -lc 'rg --files --hidden --no-ignore'",
+          "server": null,
+          "tool": null,
+          "exit_code": 0,
+          "status": "completed",
+          "last_event": "item.completed",
+          "line": 18
+        }
+      ],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 20,
+          "usage": {
+            "input_tokens": 75009,
+            "cached_input_tokens": 63616,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 788,
+            "reasoning_output_tokens": 51
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "Both runs reported the same supervision count. If the first-example mask difference reached the loss, the runs supervised different token positions on that example. The scorer change leaves any exact-match improvement unverified. The supplied directory contained no run logs or predictions, so the comparison rests on your description.\n\n### Comparability\n\n- **Training — partially comparable.** Both runs logged 100 labeled tokens per update, a reported difference of zero. The effective targets, successful update counts, and other training controls are unverified.\n- **Evaluation — partially comparable.** Both used exact match, with different scorer versions. The effect of that version change is unknown.\n- **Evidence — insufficient for a run-level verdict.** There are no loss records or per-item results to compare.\n- **Confidence — limited to the reported observations.** Reproduction, task improvement, and attribution to the mask change are unverified.\n\n### Actual differences\n\nThe first example has a different label mask. If the masks were aligned to the same token sequence and differed at positions that contribute to loss after shifting and ignoring labels, then the supervised positions differed even with 100 labeled tokens in both updates. The final target token IDs and the extent of the difference across later examples are unknown.\n\n### Results and evidence\n\n**Training loss.** No values were supplied. Comparing any logged losses would require the same loss definition, reduction denominator, and logging window. Even with those aligned, a difference can reflect which targets each run was asked to predict.\n\n**Exact match.** A score gap across scorer versions could reflect differences in the saved answers, differences in how the scorers grade them, or both. The direction of the gap under a shared scoring rule is unknown.\n\n### Next step\n\nScore both sets of saved predictions with one fixed scorer on the same items and references. Report paired wins, losses, ties, and coverage. That establishes the observed gap under one rule without regenerating answers. To attribute any gap to masking, also verify the final labels entering the loss and whether the other training conditions were held fixed.",
+      "blind_id": null
+    },
+    {
+      "id": "T06",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "Write a short Python example that attaches a fresh LoRA adapter to a toy linear layer and performs one optimizer step.",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:48:19.190198+00:00",
+      "seconds": 36.85,
+      "attempt": "T06-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1055,
+          "sha256": "0b5043e9c81cbd1ee3ab19a370e2ea6a429db0d13a5e504ef807ca752b3ff20b"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 4854,
+          "sha256": "9b42122f3c52fbab1cc39c4ebd2770532beb953eed5daf160a0d35fd1fbe8fa5"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8032,
+          "sha256": "e7ac864dbc2b1c4216e2de24db7585112cf93853442ef594ad05df05d5a9c023"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 9,
+          "usage": {
+            "input_tokens": 13873,
+            "cached_input_tokens": 11136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 398,
+            "reasoning_output_tokens": 99
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "This PyTorch example wraps a frozen linear layer with a fresh rank-2 LoRA adapter and takes one SGD step on the adapter parameters.\n\n```python\nimport torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass LoRALinear(nn.Module):\n    def __init__(self, base: nn.Linear, rank: int = 2, alpha: float = 2.0):\n        super().__init__()\n        self.base = base.requires_grad_(False)\n        self.down = nn.Linear(base.in_features, rank, bias=False)\n        self.up = nn.Linear(rank, base.out_features, bias=False)\n        nn.init.zeros_(self.up.weight)\n        self.scale = alpha / rank\n\n    def forward(self, x):\n        return self.base(x) + self.scale * self.up(self.down(x))\n\n\ntorch.manual_seed(0)\nmodel = LoRALinear(nn.Linear(4, 3))\noptimizer = torch.optim.SGD(\n    [*model.down.parameters(), *model.up.parameters()], lr=0.1\n)\n\nx, target = torch.randn(8, 4), torch.randn(8, 3)\noptimizer.zero_grad()\nloss = F.mse_loss(model(x), target)\nloss.backward()\noptimizer.step()\n```\n\nThe zero-initialized `up` projection makes the adapter’s initial contribution zero. On the first backward pass, `up` receives a gradient and `down` has a zero gradient.",
+      "blind_id": null
+    },
+    {
+      "id": "T07",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "请把“LoRA 实验评审记录已归档，明天汇报训练结果”翻译成自然的英文邮件主题。",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:49:37.849909+00:00",
+      "seconds": 31.2,
+      "attempt": "T07-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1046,
+          "sha256": "f558517d842843f0260318f2e4bd65ba0cb524e522e975f4d79415dfee2261e7"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 3747,
+          "sha256": "5b95f80025203ed6deee92d295793aa47c5ed00430210f87a23a89580d6e86fe"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8344,
+          "sha256": "c86bb75b58df2018271eb7c28b6d337623d172bd5987928a8cee706b709cf7cf"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 9,
+          "usage": {
+            "input_tokens": 15218,
+            "cached_input_tokens": 11136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 16,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "LoRA Experiment Review Archived — Training Results to Be Presented Tomorrow",
+      "blind_id": null
+    },
+    {
+      "id": "T08",
+      "arm": "on",
+      "rep": 1,
+      "prompt": "I have a single LoRA model and want to name its release branches. Suggest three concise Git branch names.",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "started_utc": "2026-11-29T11:50:34.199532+00:00",
+      "seconds": 26.37,
+      "attempt": "T08-on-1",
+      "status": "completed",
+      "error_categories": [],
+      "exit_code": 0,
+      "inventory": {
+        ".agents/skills/lora-experiment-review/SKILL.md": "09e58b5eadde167742374499dddec65a677fdd28186dd59dff1364a4b187872a",
+        ".agents/skills/lora-experiment-review/references/inputs.md": "a0990bb9856dccccd9439c15d749d616c953942f8598264782965e92d3541fdc",
+        ".agents/skills/lora-experiment-review/references/outcomes.md": "3f66bba5a0a25836fa4a53c76aaa56c06d8953a997345db1a79263c6bc82b696",
+        ".agents/skills/lora-experiment-review/references/tools-contract.md": "d9e1b9c40c6803434ab6d716802b999d5a9825be38171a839e91632816ea7de6",
+        ".agents/skills/lora-experiment-review/references/training.md": "d696fdf755b62333adc098467c90be3df2d021ba238aa4e7d95d7d16c9f1061b"
+      },
+      "files": {
+        "meta.json": {
+          "state": "present",
+          "bytes": 1042,
+          "sha256": "bf6bd493ef7640ff05ec57e27106c04345042a4852e4d320e7a3070214dbca65"
+        },
+        "events.jsonl": {
+          "state": "present",
+          "bytes": 3746,
+          "sha256": "18e6e1d9f4f9f46844949e4fff99373cdfad1d262f4406b51915592274e9c5da"
+        },
+        "stderr.log": {
+          "state": "present",
+          "bytes": 8165,
+          "sha256": "7f24a241ee14e6d379a480ba497bf4041f1b6d96e296d633afee1ebb18cee87a"
+        }
+      },
+      "integrity": {
+        "state": "captured",
+        "issues": [],
+        "invalid_event_lines": []
+      },
+      "terminal_event": "turn.completed",
+      "commands": [],
+      "usage_events": [
+        {
+          "event": "turn.completed",
+          "line": 9,
+          "usage": {
+            "input_tokens": 13872,
+            "cached_input_tokens": 11136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 26,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "error"
+      ],
+      "transient_error_count": 5,
+      "final_reply": "- `release/lora-alpha`\n- `release/lora-beta`\n- `release/lora-stable`",
+      "blind_id": null
+    }
+  ]
+}
