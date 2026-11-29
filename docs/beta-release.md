@@ -1,12 +1,12 @@
 # v0.3.0-beta.1 发布准备
 
-本地状态为 `RELEASE_READY`，等待维护者的公开发布授权。GitHub 备份当前为私有。[公开内容审计](beta-audit.md)
+本文保存首次公开发布前的准备和本地验证记录。当时状态为 `RELEASE_READY`，仓库为私有。现已公开发布，发布后验收以 GitHub Release 为准。[公开内容审计](beta-audit.md) · [公开 Release 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance)
 
 这个 Beta 面向在 Codex 中进行项目级 LoRA / QLoRA 只读评审的用户。安装包含六个文件，包括技能入口、四份相对路径引用与 MIT 许可。输入和评审都可使用已有文本记录。Python 比较工具仍是供维护者开发的脚手架。macOS 有 Codex 的项目级安装和调用证据，其他环境的范围见兼容记录。[兼容记录](installation.md) · [变更说明](../CHANGELOG.md)
 
 ## 干净项目验收
 
-在用于测试的空白父目录中执行。命令使用已核对解析规则的 Skills CLI 1.9.0，从发布标签安装项目级副本。GitHub 下载和公开发布本轮尚未执行。
+在用于测试的空白父目录中执行。命令使用 Skills CLI 1.9.0，从发布标签安装项目级副本。
 
 ```sh
 mkdir lora-beta-install-check
@@ -23,9 +23,9 @@ DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills@1.9.0 add LI-ZONGRUI/lora-ex
 DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills@1.9.0 remove lora-experiment-review -y
 ```
 
-预发布本地检查用缓存的 Skills CLI 1.9.0，在全新 macOS 项目中复制安装版本 `0.3.0-beta.1`。六个文件逐字节通过比对，卸载后目标目录和锁记录均清除。Beta 在第二个独立项目的公开日志评审中实际读入已安装技能，Codex 项目来源的发现清单仍沿用 RC 的独立回执。GitHub 下载和发布后调用待验收。[Beta 公开材料调用](../evals/beta/README.md) · [RC 安装与发现证据](installation.md)
+预发布本地检查用缓存的 Skills CLI 1.9.0，在全新 macOS 项目中复制安装版本 `0.3.0-beta.1`。六个文件逐字节通过比对，卸载后目标目录和锁记录均清除。Beta 在第二个独立项目的公开日志评审中实际读入已安装技能。随后又从公开 GitHub 标签完成了安装、Codex 发现、单次调用和卸载。[Beta 公开材料调用](../evals/beta/README.md) · [公开 Release 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance)
 
-## 获授权后的最少操作
+## 历史发布清单
 
 1. **核对公开范围。** 公开审计已只读确认现有私库的分支、标签、PR、Issues、Actions 运行与制品、Release 数量。正式公开前确认远端仍与该快照一致。GitHub 的可见性变更也会公开可见的 Actions 历史与日志。[公开内容审计](beta-audit.md) · [GitHub 可见性说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)
 2. **发布经审过的提交。** 把 Beta 提交放到选定公开仓库的默认分支，给同一提交打 `v0.3.0-beta.1` 标签并登记为 GitHub 预发布版本，使用变更日志的 Beta 说明。默认分支供无标签的快速安装使用，带标签的安装可复验确切版本。

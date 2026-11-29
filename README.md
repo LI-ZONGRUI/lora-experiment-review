@@ -1,24 +1,47 @@
 # LoRA Experiment Review
 
+[![Package and scaffold](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
+[![MIT license](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
+[![Release version](https://img.shields.io/github/v/release/LI-ZONGRUI/lora-experiment-review?include_prereleases)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases)
+
 [简体中文](README.zh-CN.md)
 
-Compare two LoRA or QLoRA runs using the records you already have. The skill checks which training conditions actually changed, which evaluation items gained or lost points, and how far the evidence supports your explanation. It cites files, fields, update steps and sample IDs. The review runs in your agent's conversation and needs no model weights or Python installation.
+Compare two LoRA or QLoRA runs in Codex using the records you already have. The skill checks actual training conditions and evaluation results, cites files, fields, update steps and sample IDs, and flags missing evidence. A review requires neither model weights nor a Python environment.
 
-## Try a review
+**Equal supervised-token totals can hide different training updates.** In Case 02, both runs supervise five tokens and score 1/2 on the same two items. The per-update token counts change from **[2, 3]** to **[3, 2]**. [Case 02 input](examples/case-02.md)
 
-From a checkout of `0.3.0-beta.1`, open Codex at the repository root. Select `lora-experiment-review` from the `$` menu and enter the request below. To use it in a different project, install a project-local copy first. [Project installation and host checks](docs/installation.md)
+## Quickstart
 
-```text
-$lora-experiment-review Review A and B in examples/case-02.md. Did B reproduce A's training updates and item-level task scores? Cite the records and identify what remains unknown. Answer in English.
-```
-
-In this example both runs supervise five tokens and score 1/2. At update 1, however, B supervises an extra token in T21. At update 2 it skips a token in T22. The item scores reproduce even though the training conditions differ. [Example input](examples/case-02.md)
-
-Once the repository is public and its default branch contains the Beta, run this from your project. GitHub installation is pending verification.
+With Codex, Git, Node.js 22.20 or later, and curl available, create a fresh project. These commands install the pinned Beta into that project and download the synthetic Case 02 input from the same tag.
 
 ```sh
-npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review -a codex --copy
+mkdir lora-review-demo
+cd lora-review-demo
+git init --quiet
+npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.1 --skill lora-experiment-review -a codex --copy -y
+curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.1/examples/case-02.md
 ```
+
+In Windows PowerShell, use `npx.cmd` and `curl.exe` for those two commands. Open a new Codex session in `lora-review-demo` and send this request.
+
+```text
+$lora-experiment-review Review A and B in input.md. Compare supervised tokens per update and task scores. Cite the records and flag unknowns.
+```
+
+### What to expect
+
+| Part of the review | Case 02 findings |
+| --- | --- |
+| Comparability | The two runs use the same evaluation items and scoring rule. Their supervision masks differ. |
+| Actual differences | T21 changes from 2 to 3 supervised tokens. T22 changes from 3 to 2. The total stays at 5. |
+| Results and evidence | E21 scores 1 and E22 scores 0 in both runs. Both task scores are 1/2. Training losses are reported separately. |
+| Next step | Compare the masks from sample processing through batching. The cause of the mask change remains unverified. |
+
+The table summarizes the [recorded Case 02 review](examples/acceptance.md). Below is a translated excerpt from a separate Beta Codex review of real public logs.
+
+> The supplied records contain zero pairable items. The total number of evaluation items is unknown, and coverage is unverified.
+
+The real logs report aggregate losses and runtimes. The review leaves per-item task quality unverified. [Actual Codex response](evals/beta/public-review.json) · [Full public-log case study](examples/public-run/review.md)
 
 ## Review your own records
 
@@ -29,9 +52,9 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 ## Support and evidence
 
 - **Supported in Beta.** Read-only comparison of two LoRA or QLoRA runs in Codex, including partial records. The workflow uses the supplied files directly. The optional Python modules are maintainer scaffolds and do not run as part of the skill.
-- **Verified on macOS.** Project-local copy installation, discovery, invocation and removal. The 24-session benchmark and direct discovery listing belong to RC 1. Beta has targeted offline checks on two archived answers and one independent invocation on public logs. [Installation evidence](docs/installation.md) · [Beta checks](evals/beta/README.md)
+- **Verified on macOS.** A clean project installed the exact public GitHub tag without GitHub credentials. Codex discovered and invoked the project skill, and uninstall cleared its entry. The published smoke test used a separate synthetic conflict case. [Public Release acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [Installation guide](docs/installation.md)
 - **Preliminary evidence.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
-- **Unverified.** GitHub installation, native Linux and Windows behavior, review in another agent host, and generalization across framework versions or private datasets.
+- **Platform limits.** CI passed packaging and copy-mode installation on Ubuntu, macOS and Windows. Codex discovery and invocation on Linux and Windows, review in other agent hosts, and generalization across framework versions or private datasets remain unverified. [Release CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
 
 | Resource | What it covers |
 | --- | --- |
@@ -40,4 +63,4 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 | [Evaluation protocol](evals/README.md) | Inputs, assertions, blinded scoring and skill routing. |
 | [Python development guide](docs/python-development.md) | Optional standard-library scaffold and the contracts left for contributors to implement. |
 
-[Beta release notes and checks](docs/beta-release.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Beta release notes](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

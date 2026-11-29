@@ -1,24 +1,47 @@
 # 小梨猫 LoRA 实验评审
 
+[![打包与脚手架检查](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
+[![MIT 许可](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
+[![发布版本](https://img.shields.io/github/v/release/LI-ZONGRUI/lora-experiment-review?include_prereleases)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases)
+
 [English](README.md)
 
-给出两组 LoRA 或 QLoRA 微调记录，评审会核对实际训练条件、逐题得失，以及已有证据能否支持你对结果的解释。每个关键判断都可回到文件、字段、更新步或样本 ID。评审直接在 Agent 对话中完成，无需权重或 Python 环境。
+在 Codex 中只读比较两组已有的 LoRA 或 QLoRA 运行记录。评审核对实际训练条件和逐题结果，引用文件、字段、更新步或样本 ID，并标出证据缺口。评审无需模型权重或 Python 环境。
 
-## 试一次评审
+**监督 token 总数相同，逐步训练条件仍可能不同。** 案例 02 的两组都监督了 5 个 token，在同一套两题评测中均得 1/2。逐步监督数却从 **[2, 3]** 变成 **[3, 2]**。[案例 02 输入](examples/case-02.md)
 
-在 `0.3.0-beta.1` 的仓库根目录打开 Codex，从 `$` 菜单选择 `lora-experiment-review`，输入以下请求。如果要在自己的实验项目里使用，可以先安装项目级副本。[项目安装与宿主验证](docs/installation.md)
+## 快速开始
 
-```text
-$lora-experiment-review 请评审 examples/case-02.md 中的 A 和 B。B 是否复现了 A 的训练更新和逐题得分？请引用记录，并指出哪些问题仍未验证。用中文回答。
-```
-
-这个例子中，两组都监督了 5 个 token，得分都是 1/2。但在第 1 步 B 对 T21 多监督一个 token，第 2 步又对 T22 少监督一个 token。逐题得分复现了，训练条件仍有差异。[示例输入](examples/case-02.md)
-
-仓库公开且默认分支包含 Beta 后，在目标项目内运行下列命令。GitHub 安装待实测。
+准备可用的 Codex、Git、Node.js 22.20 或更新版，以及 curl。下列命令新建项目，安装固定 Beta 版本，并从同一公开标签下载案例 02 的合成输入。
 
 ```sh
-npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review -a codex --copy
+mkdir lora-review-demo
+cd lora-review-demo
+git init --quiet
+npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.1 --skill lora-experiment-review -a codex --copy -y
+curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.1/examples/case-02.md
 ```
+
+在 Windows PowerShell 中，将这两条命令分别改用 `npx.cmd` 和 `curl.exe`。在 `lora-review-demo` 内新开 Codex 会话并发送以下提示词。
+
+```text
+$lora-experiment-review 请只读评审 input.md 的 A/B 运行。比较逐步监督 token 和任务得分，引用记录并标出未验证项。
+```
+
+### 评审输出示例
+
+| 评审部分 | 案例 02 的结论 |
+| --- | --- |
+| 可比性 | 两组评测共用题目和评分规则，逐步监督掩码有差异。 |
+| 实际差异 | T21 的监督 token 从 2 变 3，T22 从 3 变 2，合计仍为 5。 |
+| 结果与证据 | E21 两组均得 1 分，E22 两组均得 0 分，任务得分同为 1/2。训练 loss 另列。 |
+| 下一步 | 对照样本处理到组批时的掩码。掩码变化的原因仍未验证。 |
+
+上表整理自[案例 02 的既有评审记录](examples/acceptance.md)。以下另摘自一次独立 Beta Codex 会话对真实公开日志的评审。
+
+> 材料可配对 **0 题**，任务评测全集题数未知，覆盖率未验证。
+
+该组公开日志记录了汇总 loss 和耗时。评审将逐题任务质量标为未验证。[Codex 原答复](evals/beta/public-review.json) · [公开日志完整评审](examples/public-run/review.md)
 
 ## 评审自己的记录
 
@@ -29,9 +52,9 @@ npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review 
 ## 支持范围与验证
 
 - **Beta 支持。** 在 Codex 中只读评审两组 LoRA 或 QLoRA，可从部分记录开始。评审直接使用给定文件。Python 模块是留给维护者实现的脚手架，Skill 无需运行这些模块。
-- **macOS 已验证。** 项目级复制安装、发现、调用和卸载。24 个会话和技能发现清单属于 RC 1。Beta 用两份原答复做了离线回归，并在独立会话中用安装副本评审了一组公开日志。[安装证据](docs/installation.md) · [Beta 验收](evals/beta/README.md)
+- **macOS 已验证。** 干净项目在无 GitHub 凭据的情况下从公开标签安装了固定版本。Codex 发现并调用了项目级技能，卸载后入口已清除。发布后实调使用了另一个合成的计数冲突案例。[公开 Release 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [安装说明](docs/installation.md)
 - **初步证据。** 六对 RC 同题对照全部打平，有无 Skill 各通过 18/18 条断言。使用 Skill 时，客户端记录的输入 token 增加 **19.1%**，输出 token 增加 **57.6%**。这两道题的结果不足以支持普遍的正确率提升。公开运行案例展示了逐步监督和逐题评分缺失时可以得出哪些结论。[评测与用量](evals/rc-results.md) · [公开运行案例](examples/public-run/)
-- **未验证。** GitHub 安装、原生 Linux 与 Windows、第二种 Agent 宿主的评审表现，以及跨框架版本或私人记录的适用性。
+- **平台与能力边界。** Ubuntu、macOS 和 Windows 的打包和复制安装 CI 已通过。Linux 和 Windows 上的 Codex 发现与调用、其他 Agent 宿主的评审，以及跨框架版本或私人记录的适用性仍未验证。[发布 CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
 
 | 材料 | 内容 |
 | --- | --- |
@@ -40,4 +63,4 @@ npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review 
 | [评测方法](evals/README.md) | 输入、断言、盲评与技能路由。 |
 | [Python 开发指南](docs/python-development.md) | 可选的标准库脚手架，以及留待贡献者实现的行为契约。 |
 
-[Beta 版本与验收说明](docs/beta-release.md) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[Beta 发布说明](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
