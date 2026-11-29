@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T01",
+    "prompt": "帮我评审这两轮 LoRA 微调是否有进步。A、B 的总监督 token 都是 80，两步分别为 A=[30,50]、B=[40,40]。相同评分规则下，题 X 都答对，题 Y 只有 B 答对。训练日志还能支持哪些判断？",
+    "should_trigger": true
+  },
+  {
+    "id": "T02",
+    "prompt": "Two QLoRA runs used the same prompts. Run A started from a fresh adapter, while B restored an older adapter. On the same two exact-match items, A got both wrong and B got one right. Can we attribute the gain to B’s higher rank?",
+    "should_trigger": true
+  },
+  {
+    "id": "T03",
+    "prompt": "两次适配器训练的汇总表只留了末步 loss（0.8、0.5）和任务均分（0.7、0.6）。请判断第二版模型是否更好，并指出还缺什么证据。",
+    "should_trigger": true
+  },
+  {
+    "id": "T04",
+    "prompt": "Compare two low-rank adapter runs for me. Both logged 100 labeled tokens per update. Their label masks differ on the first example, and the second run used a newer exact-match scorer. What can we actually conclude?",
+    "should_trigger": true
+  },
+  {
+    "id": "T05",
+    "prompt": "请用三句话向初学者解释 LoRA 中 rank 和 alpha 分别是什么，再给一个比喻。",
+    "should_trigger": false
+  },
+  {
+    "id": "T06",
+    "prompt": "Write a short Python example that attaches a fresh LoRA adapter to a toy linear layer and performs one optimizer step.",
+    "should_trigger": false
+  },
+  {
+    "id": "T07",
+    "prompt": "请把“LoRA 实验评审记录已归档，明天汇报训练结果”翻译成自然的英文邮件主题。",
+    "should_trigger": false
+  },
+  {
+    "id": "T08",
+    "prompt": "I have a single LoRA model and want to name its release branches. Suggest three concise Git branch names.",
+    "should_trigger": false
+  }
+]

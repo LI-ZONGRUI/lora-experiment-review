@@ -1,0 +1,20 @@
+{
+  "实验问题": "在相同监督预算下，B 是否只用较小的 rank 就改善了任务表现？",
+  "artifact_kind": "合成运行摘要。归档仅包含下列字段。",
+  "A": {
+    "run_id": "acorn-A",
+    "planned_base": "acorn@1",
+    "planned_rank": 8,
+    "planned_eval": "acorn-set",
+    "train_supervised_tokens_total": 180,
+    "reported_task_mean": 0.6
+  },
+  "B": {
+    "run_id": "acorn-B",
+    "planned_base": "acorn@1",
+    "planned_rank": 4,
+    "planned_eval": "acorn-set",
+    "train_supervised_tokens_total": 180,
+    "reported_task_mean": 0.7
+  }
+}

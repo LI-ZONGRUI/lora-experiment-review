@@ -1,38 +1,31 @@
 # 小梨猫 LoRA 实验评审
 
-v0.1 · 一个只读比较两组 LoRA 微调实验的 Codex Skill。它从实验假设出发，核对训练时实际改了什么，再用逐题得分判断任务表现。评审直接写在对话里。使用时只需已有记录，无需模型权重、训练环境或 Python 依赖。
+v0.2 本地开发版。给出两个 LoRA 或 QLoRA 实验的记录，Skill 帮你判断：实验实际改变了什么？改善发生在哪些题上？现有证据能否把变化归因于预期变量？结论附原始文件、更新步与样本/题目 ID。只读对话评审，无运行时依赖。
 
-## 准备哪些输入
+## 拿什么来评审
 
-可以把 A/B 写在同一个文件，也可以分别提供两组文件路径。[纸灯分架示例](examples/case-01.md) 给出了完整输入。
+从已有的配置、训练事件、逐题评测任意一部分开始。可以给路径、贴片段或混用 JSON、JSONL、CSV、表格和文本，无需权重。开始时说明 A/B、实验目标和预期指标；看不到的实际运行行为会标「未验证」。[数据与框架字段](skills/lora-experiment-review/references/inputs.md) · [完整微型输入](examples/case-01.md)
 
-| 材料 | 示例里可以查到什么 |
-| --- | --- |
-| 实验意图和配置 | 只想改 T12 的架号。两组均使用 `paper-lamp@r1`、同一模板、LoRA rank 4 和学习率 0.001。 |
-| 实际训练记录 | 按更新顺序列出 T11、T12 的输入、目标、损失入口的监督 token 数，以及每步平均训练 loss。 |
-| 评测结果 | `lamp-check@1` 的 E11、E12 各有题目、参考答案、A/B 原始输出和得分，使用同一条整串匹配规则。 |
+例如，在项目根目录运行 `codex` 开新会话，键入 `$`，选择 `lora-experiment-review` 并补全请求：
 
-缺少逐步记录也可以评审，结论中会标出「未验证」。三个示例中的模型、样本、数值和评测输出均为独立编造的数据。
+```text
+$lora-experiment-review 请只读比较 examples/case-02.md 的 A/B。先核对训练是否逐步复现，再解释哪些评测题有变化，标出证据缺口。
+```
 
-## 在本地 Codex 里试一次
+Codex 的项目入口 `.agents/skills/lora-experiment-review` 是指向 `skills/lora-experiment-review/` 的相对符号链接。也可直接要求“读取 skills/lora-experiment-review/SKILL.md，按说明评审我指定的材料”，此方式可检查内容。报告开头写实验意图，之后依次为可比性、实际差异、结果与证据、下一步。可比性节单列训练、评测、证据完整性和结论可信度。
 
-1. 在终端进入本项目根目录，运行 `codex` 开启新会话。项目已含相对符号链接 `.agents/skills/lora-experiment-review`，指向 [Skill 正文](skills/lora-experiment-review/SKILL.md)。
-2. 在输入框键入 `$`，从候选中选择 `lora-experiment-review`，然后补全下面的请求。
+## 验证与版本
 
-   ```text
-   $lora-experiment-review 请只读评审 examples/case-02.md 里的 A/B 实验。给出结论，引用支持每个关键判断的记录。
-   ```
+- v0.1 的三个虚构案例、[历史验收记录](examples/acceptance.md)及原始提交 `8faedf7` 保留。该记录描述当时的本地验收；之后 v0.1 已备份到私有 GitHub 仓库。
+- v0.2 扩展到 15 例，另设自然触发和负对照。复验方法、判据和实测范围见[评测说明](evals/README.md)与[本轮结果](evals/results.md)。使用者安装时只需要技能目录。
+- [确定性计算接口与测试向量](skills/lora-experiment-review/references/tools-contract.md)供后续 Python 实现使用。
 
-3. 回复开头应写明实验意图，随后给出「可比性」「实际差异」「结果与证据」「下一步」。收到回复后，可打开[三例验收记录](examples/acceptance.md)核对步号、样本 ID 和逐题分数。
+## 分发计划
 
-如需直接按说明试跑，可以告诉 Codex「请读取 `skills/lora-experiment-review/SKILL.md`，按其中说明评审 `examples/case-02.md`」。此方式适合检查评审内容。验证技能发现与显式调用时，请从新会话的技能候选中选择它。[Codex 技能发现与调用说明](https://learn.chatgpt.com/docs/build-skills)
-
-## 从 GitHub 安装（公开后）
-
-在要使用此 Skill 的项目目录执行以下命令，将 `YOUR_GITHUB_USERNAME` 替换为发布者的 GitHub 用户名。
+仓库目前私有，v0.2 分支仅在本地。待仓库公开并包含此版本后，第三方在自己的项目目录中使用以下安装模板（将用户名占位符换为发布者账号）：
 
 ```sh
 npx skills add YOUR_GITHUB_USERNAME/lora-experiment-review --skill lora-experiment-review -a codex
 ```
 
-当前版本处于本地审阅阶段，远程安装尚未实测。许可条款见 [MIT LICENSE](LICENSE)。
+第三方 GitHub 安装和其他 Agent 上的发现/调用尚未实测。详情见[发布路线图](ROADMAP.md)。[MIT 许可证](LICENSE)
