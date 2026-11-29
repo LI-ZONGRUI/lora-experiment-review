@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.3.0-beta.2 (unreleased)
+## 0.3.0-beta.2
 
-- Standardize the English project name as LoRA Experiment Review and the Chinese name as LoRA 实验评审 in the docs and installed skill title.
+- Standardize the English project name as LoRA Experiment Review and the Chinese name as LoRA 实验评审 in the docs and installed skill title. [Release](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
 
 ## 0.3.0-beta.1 — prepared for public prerelease
 

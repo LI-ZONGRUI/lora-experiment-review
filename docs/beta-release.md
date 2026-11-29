@@ -2,6 +2,8 @@
 
 本文保存首次公开发布前的准备和本地验证记录。当时状态为 `RELEASE_READY`，仓库为私有。现已公开发布，发布后验收以 GitHub Release 为准。[公开内容审计](beta-audit.md) · [公开 Release 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance)
 
+当前安装推荐 Beta.2，可在中文首页找到命令和样例。[当前快速开始](../README.zh-CN.md#快速开始)
+
 这个 Beta 面向在 Codex 中进行项目级 LoRA / QLoRA 只读评审的用户。安装包含六个文件，包括技能入口、四份相对路径引用与 MIT 许可。输入和评审都可使用已有文本记录。Python 比较工具仍是供维护者开发的脚手架。macOS 有 Codex 的项目级安装和调用证据，其他环境的范围见兼容记录。[兼容记录](installation.md) · [变更说明](../CHANGELOG.md)
 
 ## 干净项目验收

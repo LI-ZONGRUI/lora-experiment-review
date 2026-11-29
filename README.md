@@ -2,7 +2,7 @@
 
 [![Package and scaffold](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
-[![Release version](https://img.shields.io/github/v/release/LI-ZONGRUI/lora-experiment-review?include_prereleases)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases)
+[![Release v0.3.0-beta.2](https://img.shields.io/badge/release-v0.3.0--beta.2-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
 
 [简体中文](README.zh-CN.md)
 
@@ -18,8 +18,8 @@ With Codex, Git, Node.js 22.20 or later, and curl available, create a fresh proj
 mkdir lora-review-demo
 cd lora-review-demo
 git init --quiet
-npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.1 --skill lora-experiment-review -a codex --copy -y
-curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.1/examples/case-02.md
+npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.2 --skill lora-experiment-review -a codex --copy -y
+curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.2/examples/case-02.md
 ```
 
 In Windows PowerShell, use `npx.cmd` and `curl.exe` for those two commands. Open a new Codex session in `lora-review-demo` and send this request.
@@ -52,7 +52,7 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 ## Support and evidence
 
 - **Supported in Beta.** Read-only comparison of two LoRA or QLoRA runs in Codex, including partial records. The workflow uses the supplied files directly. The optional Python modules are maintainer scaffolds and do not run as part of the skill.
-- **Verified on macOS.** A clean project installed the exact public GitHub tag without GitHub credentials. Codex discovered and invoked the project skill, and uninstall cleared its entry. The published smoke test used a separate synthetic conflict case. [Public Release acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [Installation guide](docs/installation.md)
+- **Verified on macOS.** Beta.2 covers installation from the public tag and project-level Codex discovery. The Beta.1 release records the earlier invocation and uninstall checks with a separate synthetic conflict case. [Beta.2 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance) · [Beta.1 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [Installation guide](docs/installation.md)
 - **Preliminary evidence.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
 - **Platform limits.** CI passed packaging and copy-mode installation on Ubuntu, macOS and Windows. Codex discovery and invocation on Linux and Windows, review in other agent hosts, and generalization across framework versions or private datasets remain unverified. [Release CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
 
@@ -63,4 +63,4 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 | [Evaluation protocol](evals/README.md) | Inputs, assertions, blinded scoring and skill routing. |
 | [Python development guide](docs/python-development.md) | Optional standard-library scaffold and the contracts left for contributors to implement. |
 
-[Beta release notes](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Beta release notes](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

@@ -2,7 +2,7 @@
 
 [![打包与脚手架检查](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
 [![MIT 许可](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
-[![发布版本](https://img.shields.io/github/v/release/LI-ZONGRUI/lora-experiment-review?include_prereleases)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases)
+[![发布版本 v0.3.0-beta.2](https://img.shields.io/badge/release-v0.3.0--beta.2-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
 
 [English](README.md)
 
@@ -18,8 +18,8 @@
 mkdir lora-review-demo
 cd lora-review-demo
 git init --quiet
-npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.1 --skill lora-experiment-review -a codex --copy -y
-curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.1/examples/case-02.md
+npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.2 --skill lora-experiment-review -a codex --copy -y
+curl -fL --output input.md https://raw.githubusercontent.com/LI-ZONGRUI/lora-experiment-review/v0.3.0-beta.2/examples/case-02.md
 ```
 
 在 Windows PowerShell 中，将这两条命令分别改用 `npx.cmd` 和 `curl.exe`。在 `lora-review-demo` 内新开 Codex 会话并发送以下提示词。
@@ -52,7 +52,7 @@ $lora-experiment-review 请只读评审 input.md 的 A/B 运行。比较逐步�
 ## 支持范围与验证
 
 - **Beta 支持。** 在 Codex 中只读评审两组 LoRA 或 QLoRA，可从部分记录开始。评审直接使用给定文件。Python 模块是留给维护者实现的脚手架，Skill 无需运行这些模块。
-- **macOS 已验证。** 干净项目在无 GitHub 凭据的情况下从公开标签安装了固定版本。Codex 发现并调用了项目级技能，卸载后入口已清除。发布后实调使用了另一个合成的计数冲突案例。[公开 Release 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [安装说明](docs/installation.md)
+- **macOS 已验证。** Beta.2 验证了公开标签安装及 Codex 项目级发现。此前的实际调用与卸载使用 Beta.1，调用材料为另一份合成的计数冲突案例。[Beta.2 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance) · [Beta.1 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [安装说明](docs/installation.md)
 - **初步证据。** 六对 RC 同题对照全部打平，有无 Skill 各通过 18/18 条断言。使用 Skill 时，客户端记录的输入 token 增加 **19.1%**，输出 token 增加 **57.6%**。这两道题的结果不足以支持普遍的正确率提升。公开运行案例展示了逐步监督和逐题评分缺失时可以得出哪些结论。[评测与用量](evals/rc-results.md) · [公开运行案例](examples/public-run/)
 - **平台与能力边界。** Ubuntu、macOS 和 Windows 的打包和复制安装 CI 已通过。Linux 和 Windows 上的 Codex 发现与调用、其他 Agent 宿主的评审，以及跨框架版本或私人记录的适用性仍未验证。[发布 CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
 
@@ -63,4 +63,4 @@ $lora-experiment-review 请只读评审 input.md 的 A/B 运行。比较逐步�
 | [评测方法](evals/README.md) | 输入、断言、盲评与技能路由。 |
 | [Python 开发指南](docs/python-development.md) | 可选的标准库脚手架，以及留待贡献者实现的行为契约。 |
 
-[Beta 发布说明](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[Beta 发布说明](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)

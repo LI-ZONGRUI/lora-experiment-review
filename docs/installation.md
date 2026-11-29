@@ -7,10 +7,10 @@ The installable directory is `skills/lora-experiment-review/`. It contains `SKIL
 Run this from the project you want to use with Codex. Use Node.js 22.20 or later. On Windows PowerShell, use `npx.cmd`.
 
 ```sh
-npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.1 --skill lora-experiment-review -a codex --copy -y
+npx --yes skills@1.9.0 add LI-ZONGRUI/lora-experiment-review@v0.3.0-beta.2 --skill lora-experiment-review -a codex --copy -y
 ```
 
-Open a new Codex session in that project. The Quickstart includes a download command for the pinned synthetic example and a prompt to try it. [Quickstart](../README.md#quickstart) · [Public Release acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance)
+Open a new Codex session in that project. The Quickstart includes a download command for the pinned synthetic example and a prompt to try it. [Quickstart](../README.md#quickstart) · [Beta.2 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance)
 
 ## Install from a local checkout
 
@@ -61,6 +61,7 @@ On Windows use the same environment settings and `npx.cmd` as above. Verify that
 | Codex invocation | The same isolated consumer received case 04 as `input.json`. A 79.03 s Codex review read the installed `SKILL.md` and its inputs, training and outcomes references. The report earned 3/3 content assertions and passed both the evidence and operation gates. This was one installed-copy invocation. [RC results](../evals/rc-results.md) |
 | Second host | WorkBuddy 5.11.3 with its bundled CodeBuddy package 2.176.0 was present on this Mac. Skills CLI installed an identical project-scoped copy for `-a codebuddy --copy` at `.codebuddy/skills/lora-experiment-review/`. An offline ACP initialization probe returned no skill listing. Host discovery, routing and actual review remain unverified. The VS Code Copilot CLI shim reported that the standalone CLI was unavailable. DeepSeek Harness CLI 0.2.2-rc.5 was present. No model endpoint answered on the checked local LM Studio or Ollama ports, and included inference access on another host was unverified. |
 | Linux and Windows | Hosted Ubuntu and Windows CI passed the package and copy-mode installation checks. Codex discovery and invocation on Linux and Windows remain unverified. [Release CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262) |
-| Public GitHub release | A clean macOS project installed the exact public tag without GitHub credentials. All six installed files matched the release tree. Codex discovered and invoked the project skill. Uninstall cleared the directory and lock entry, and a fresh discovery check confirmed the entry was gone. [Public Release acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) |
+| Beta.2 public GitHub release | A clean macOS project installed the exact public tag without GitHub credentials. All six installed files matched the release tree. The installed title and version matched Beta.2, and Codex discovered the enabled project skill. [Beta.2 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance) |
+| Beta.1 public GitHub release | The earlier public-tag test covered Codex invocation and uninstall on macOS. Uninstall cleared the directory and lock entry, and a fresh discovery check confirmed the entry was gone. [Beta.1 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) |
 
 For release evidence, distinguish an installer exit code, equality of installed content, a host discovery entry and a response from the installed skill. They verify different parts of the workflow.
