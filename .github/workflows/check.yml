@@ -27,6 +27,7 @@ jobs:
         run: |
           python checks/package.py
           python -m unittest discover -s tests -p "test_scaffold.py" -v
+          python -m unittest discover -s evals/beta -p "test_targeted.py" -v
       - name: Reproduce the recorded benchmark without model calls
         if: runner.os == 'Linux'
         shell: bash

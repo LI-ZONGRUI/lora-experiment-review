@@ -6,7 +6,7 @@ Compare two LoRA or QLoRA runs using the records you already have. The skill che
 
 ## Try a review
 
-From a checkout of this release candidate (`0.3.0-rc.1`), open Codex at the repository root. Select `lora-experiment-review` from the `$` menu and enter the request below. To use it in a different project, install a project-local copy first. [Project installation and host checks](docs/installation.md)
+From a checkout of `0.3.0-beta.1`, open Codex at the repository root. Select `lora-experiment-review` from the `$` menu and enter the request below. To use it in a different project, install a project-local copy first. [Project installation and host checks](docs/installation.md)
 
 ```text
 $lora-experiment-review Review A and B in examples/case-02.md. Did B reproduce A's training updates and item-level task scores? Cite the records and identify what remains unknown. Answer in English.
@@ -14,10 +14,10 @@ $lora-experiment-review Review A and B in examples/case-02.md. Did B reproduce A
 
 In this example both runs supervise five tokens and score 1/2. At update 1, however, B supervises an extra token in T21. At update 2 it skips a token in T22. The item scores reproduce even though the training conditions differ. [Example input](examples/case-02.md)
 
-When a public repository contains this RC, replace the username below with its publisher and run this in the consuming project. Remote installation has not been tested.
+Once the repository is public and its default branch contains the Beta, run this from your project. GitHub installation is pending verification.
 
 ```sh
-npx skills add YOUR_GITHUB_USERNAME/lora-experiment-review --skill lora-experiment-review -a codex
+npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review -a codex --copy
 ```
 
 ## Review your own records
@@ -26,9 +26,12 @@ Identify A and B, the variable you intended to change and the task metric. Suppl
 
 The response gives the experiment intent, then **Comparability**, **Actual differences**, **Results and evidence**, and **Next step**. It assesses training and evaluation comparability separately, identifies evidence gaps and limits each conclusion to the runs and items it covers. With only summaries it can report the recorded numbers and identify what would be needed to verify them.
 
-## Examples and validation
+## Support and evidence
 
-The macOS Codex benchmark completed 24 sessions. Both the skill and the control passed all 18 assertions across the six matched reviews per arm. On this sample the skill used more input and output tokens, with no observed score gain. The real-world example uses two public LoRA runs with only aggregate metrics. It illustrates why similar validation loss cannot establish item-level task quality. Project installation and invocation have been verified on macOS Codex. Native Linux/Windows operation and reviews by a second agent host are unverified. [Full results](evals/rc-results.md)
+- **Supported in Beta.** Read-only comparison of two LoRA or QLoRA runs in Codex, including partial records. The workflow uses the supplied files directly. The optional Python modules are maintainer scaffolds and do not run as part of the skill.
+- **Verified on macOS.** Project-local copy installation, discovery, invocation and removal. The 24-session benchmark and direct discovery listing belong to RC 1. Beta has targeted offline checks on two archived answers and one independent invocation on public logs. [Installation evidence](docs/installation.md) · [Beta checks](evals/beta/README.md)
+- **Preliminary evidence.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
+- **Unverified.** GitHub installation, native Linux and Windows behavior, review in another agent host, and generalization across framework versions or private datasets.
 
 | Resource | What it covers |
 | --- | --- |
@@ -37,4 +40,4 @@ The macOS Codex benchmark completed 24 sessions. Both the skill and the control 
 | [Evaluation protocol](evals/README.md) | Inputs, assertions, blinded scoring and skill routing. |
 | [Python development guide](docs/python-development.md) | Optional standard-library scaffold and the contracts left for contributors to implement. |
 
-The release candidate is developed locally. The GitHub backup is private. The installation record distinguishes package copying, host discovery and an actual invocation. [Installation status](docs/installation.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Beta release notes and checks](docs/beta-release.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

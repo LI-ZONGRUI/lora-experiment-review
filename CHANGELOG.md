@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-beta.1 — prepared for public prerelease
+
+- Require key numerical conclusions to match the detailed comparison and its net change. Preserve both source values when conflicting counters lack enough evidence to identify the error.
+- Add focused checks for the two defects found in cases 07 and 15. The 24-session benchmark remains evidence for the release candidate.
+- Verify local copying and removal of the six-file package on macOS. Document the pinned GitHub install and clean-project acceptance steps. [Beta release checklist](docs/beta-release.md)
+- Run one independent Codex review from the installed Beta against public LoRA artifacts. The review reports the observed runtime and marks step-level supervision and task quality as unverified. [Field review](evals/beta/README.md)
+
 ## 0.3.0-rc.1 — local release candidate
 
 - Added English and Chinese entry points, a standalone package check and project-local installation instructions.

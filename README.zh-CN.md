@@ -6,7 +6,7 @@
 
 ## 试一次评审
 
-在候选版（`0.3.0-rc.1`）的仓库根目录打开 Codex，从 `$` 菜单选择 `lora-experiment-review`，输入以下请求。如果要在自己的实验项目里使用，可以先安装项目级副本。[项目安装与宿主验证](docs/installation.md)
+在 `0.3.0-beta.1` 的仓库根目录打开 Codex，从 `$` 菜单选择 `lora-experiment-review`，输入以下请求。如果要在自己的实验项目里使用，可以先安装项目级副本。[项目安装与宿主验证](docs/installation.md)
 
 ```text
 $lora-experiment-review 请评审 examples/case-02.md 中的 A 和 B。B 是否复现了 A 的训练更新和逐题得分？请引用记录，并指出哪些问题仍未验证。用中文回答。
@@ -14,10 +14,10 @@ $lora-experiment-review 请评审 examples/case-02.md 中的 A 和 B。B 是否�
 
 这个例子中，两组都监督了 5 个 token，得分都是 1/2。但在第 1 步 B 对 T21 多监督一个 token，第 2 步又对 T22 少监督一个 token。逐题得分复现了，训练条件仍有差异。[示例输入](examples/case-02.md)
 
-待仓库公开且包含此候选版后，将下方占位符替换为发布者用户名，在目标项目内运行。远程安装尚未实测。
+仓库公开且默认分支包含 Beta 后，在目标项目内运行下列命令。GitHub 安装待实测。
 
 ```sh
-npx skills add YOUR_GITHUB_USERNAME/lora-experiment-review --skill lora-experiment-review -a codex
+npx skills add LI-ZONGRUI/lora-experiment-review --skill lora-experiment-review -a codex --copy
 ```
 
 ## 评审自己的记录
@@ -26,9 +26,12 @@ npx skills add YOUR_GITHUB_USERNAME/lora-experiment-review --skill lora-experime
 
 答复先写实验意图，再依次给出**可比性、实际差异、结果与证据、下一步**。可比性分别交代训练条件、评测协议、证据完整性和结论可信范围。只有摘要时，评审会引述已报数值，说明验证逐步监督或逐题改善还缺哪些材料。
 
-## 案例与验证
+## 支持范围与验证
 
-macOS Codex 已跑完 24 个会话。六对同题对照中，有无 Skill 两臂各通过 18/18 条断言；这个样本上使用 Skill 消耗了更多输入和输出 token，得分持平。公开 LoRA 双运行示例另展示了只有汇总指标时，为什么无法从接近的验证 loss 推出逐题任务质量。macOS Codex 的项目级安装与调用已实测；原生 Linux、Windows 及第二宿主的实际评审仍未验证。[完整结果](evals/rc-results.md)
+- **Beta 支持。** 在 Codex 中只读评审两组 LoRA 或 QLoRA，可从部分记录开始。评审直接使用给定文件。Python 模块是留给维护者实现的脚手架，Skill 无需运行这些模块。
+- **macOS 已验证。** 项目级复制安装、发现、调用和卸载。24 个会话和技能发现清单属于 RC 1。Beta 用两份原答复做了离线回归，并在独立会话中用安装副本评审了一组公开日志。[安装证据](docs/installation.md) · [Beta 验收](evals/beta/README.md)
+- **初步证据。** 六对 RC 同题对照全部打平，有无 Skill 各通过 18/18 条断言。使用 Skill 时，客户端记录的输入 token 增加 **19.1%**，输出 token 增加 **57.6%**。这两道题的结果不足以支持普遍的正确率提升。公开运行案例展示了逐步监督和逐题评分缺失时可以得出哪些结论。[评测与用量](evals/rc-results.md) · [公开运行案例](examples/public-run/)
+- **未验证。** GitHub 安装、原生 Linux 与 Windows、第二种 Agent 宿主的评审表现，以及跨框架版本或私人记录的适用性。
 
 | 材料 | 内容 |
 | --- | --- |
@@ -37,4 +40,4 @@ macOS Codex 已跑完 24 个会话。六对同题对照中，有无 Skill 两臂
 | [评测方法](evals/README.md) | 输入、断言、盲评与技能路由。 |
 | [Python 开发指南](docs/python-development.md) | 可选的标准库脚手架，以及留待贡献者实现的行为契约。 |
 
-本候选版在本地开发，已有 GitHub 备份为私有仓库。安装记录区分文件复制、宿主发现与实际调用。[安装状态](docs/installation.md) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[Beta 版本与验收说明](docs/beta-release.md) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
