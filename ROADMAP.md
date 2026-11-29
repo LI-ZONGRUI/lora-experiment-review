@@ -1,12 +1,8 @@
-# Beta 之后的路线图
+# 路线图
 
-首个公开 Beta 的范围是 Codex 项目级安装和只读评审。发布及远程验收见 [Beta 发布清单](docs/beta-release.md)。
+轻量评审实验已收口，开发进入冻结状态。公开推荐版本为 `v0.3.0-beta.2`。轻量候选暂不采用，`experiment/adaptive-review` 的 `93e1ca7` 保留为非正式发布的实验快照。[轻量评审实验报告](evals/adaptive-review-results.md)
 
-| 后续方向 | 交付与验收 |
-| --- | --- |
-| Quick Review 与 Deep Audit | Quick Review 从现有摘要快速定位关键差异与证据缺口。Deep Audit 在材料允许时核对逐步监督和逐题得分。设计两种模式的适用条件和明确的升级路径。 |
-| 按需加载 | 只读取当前问题所需的训练、评测或格式参考。用缺失、冲突和污染案例检查精简后是否仍保留核心判断。 |
-| Token 效率 | 复用同题配对设置，同时报告正确性、输入与输出 token 和耗时。先补能区分两臂能力的新盲题。公开的 13–15 用作回归。 |
-| 更广环境验证 | 记录 Linux、Windows 和第二种 Agent 宿主的实际安装、发现、调用与卸载，再更新支持范围。 |
+如恢复开发，优先考虑以下两项。
 
-业务 Python 工具单独迭代。维护者可先实现 `compare_config` 的三项契约，再实现监督和评测计算。[Python 学习任务](docs/python-development.md) · [材料适配与脱敏方案](docs/adapters.md)
+1. **确定性计算工具**。先实现 `compare_config`，通过既有契约测试，再扩展到监督 token 与逐题评测计算。以明确的口径和可复核结果为验收标准。[Python 开发指南](docs/python-development.md) · [工具契约](skills/lora-experiment-review/references/tools-contract.md)
+2. **真实用户场景验证**。用有公开许可的材料或经用户同意的脱敏记录，收集从安装、发现到首次审阅的实际障碍。验证配置和日志能否支持结论，记录用户仍需手工核验的步骤。Linux、Windows 和其他 Agent 宿主的调用结论随实际证据更新。[材料适配与脱敏方案](docs/adapters.md) · [验证范围](README.zh-CN.md#支持范围与验证)

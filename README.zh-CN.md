@@ -53,8 +53,14 @@ $lora-experiment-review 请只读评审 input.md 的 A/B 运行。比较逐步�
 
 - **Beta 支持。** 在 Codex 中只读评审两组 LoRA 或 QLoRA，可从部分记录开始。评审直接使用给定文件。Python 模块是留给维护者实现的脚手架，Skill 无需运行这些模块。
 - **macOS 已验证。** Beta.2 验证了公开标签安装及 Codex 项目级发现。此前的实际调用与卸载使用 Beta.1，调用材料为另一份合成的计数冲突案例。[Beta.2 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance) · [Beta.1 验收](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [安装说明](docs/installation.md)
-- **初步证据。** 六对 RC 同题对照全部打平，有无 Skill 各通过 18/18 条断言。使用 Skill 时，客户端记录的输入 token 增加 **19.1%**，输出 token 增加 **57.6%**。这两道题的结果不足以支持普遍的正确率提升。公开运行案例展示了逐步监督和逐题评分缺失时可以得出哪些结论。[评测与用量](evals/rc-results.md) · [公开运行案例](examples/public-run/)
 - **平台与能力边界。** Ubuntu、macOS 和 Windows 的打包和复制安装 CI 已通过。Linux 和 Windows 上的 Codex 发现与调用、其他 Agent 宿主的评审，以及跨框架版本或私人记录的适用性仍未验证。[发布 CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
+
+## 基准评测
+
+- **RC 评测。** 六对 RC 同题对照全部打平，有无 Skill 各通过 18/18 条断言。使用 Skill 时，客户端记录的输入 token 增加 **19.1%**，输出 token 增加 **57.6%**。这两道题的结果不足以支持普遍的正确率提升。公开运行案例展示了逐步监督和逐题评分缺失时可以得出哪些结论。[评测与用量](evals/rc-results.md) · [公开运行案例](examples/public-run/)
+- **轻量评审实验。** 原生 Codex、Beta.2、轻量候选三组在两个案例中各通过 **8/8** 条断言。相比 Beta.2，轻量候选的非缓存输入 token 减少 **19.1%**，输出 token 减少 **38.5%**。相比原生 Codex，本次尚未观察到足以抵消额外用量的收益。当前仍推荐 Beta.2。[完整实验报告](evals/adaptive-review-results.md)
+
+## 参考资料
 
 | 材料 | 内容 |
 | --- | --- |

@@ -53,8 +53,14 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 
 - **Supported in Beta.** Read-only comparison of two LoRA or QLoRA runs in Codex, including partial records. The workflow uses the supplied files directly. The optional Python modules are maintainer scaffolds and do not run as part of the skill.
 - **Verified on macOS.** Beta.2 covers installation from the public tag and project-level Codex discovery. The Beta.1 release records the earlier invocation and uninstall checks with a separate synthetic conflict case. [Beta.2 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2#release-acceptance) · [Beta.1 acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.1#public-release-acceptance) · [Installation guide](docs/installation.md)
-- **Preliminary evidence.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
 - **Platform limits.** CI passed packaging and copy-mode installation on Ubuntu, macOS and Windows. Codex discovery and invocation on Linux and Windows, review in other agent hosts, and generalization across framework versions or private datasets remain unverified. [Release CI](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/runs/46264511262)
+
+## Benchmark
+
+- **Release candidate.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
+- **Adaptive review experiment.** Native Codex, Beta.2, and the adaptive candidate each passed **8/8** assertions across two cases. Compared with Beta.2, the candidate used **19.1% fewer uncached input tokens** and **38.5% fewer output tokens**. The comparison showed no benefit sufficient to offset its extra token use over native Codex. Beta.2 remains the recommended release. [Full experiment report](evals/adaptive-review-results.md)
+
+## Resources
 
 | Resource | What it covers |
 | --- | --- |
