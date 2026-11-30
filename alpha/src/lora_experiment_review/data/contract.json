@@ -1,0 +1,15 @@
+{
+  "step_range": [
+    1,
+    4
+  ],
+  "change": null,
+  "preserve": [
+    "sample_order",
+    "update_boundaries",
+    "supervision_count",
+    "supervision_positions",
+    "supervision_labels",
+    "loss_denominator"
+  ]
+}

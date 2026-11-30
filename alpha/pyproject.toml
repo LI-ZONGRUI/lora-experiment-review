@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-experiment-review"
+version = "0.4.0a1"
+description = "Local, deterministic verification of LoRA SFT training evidence"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch==2.15.0",
+    "transformers==5.22.1",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+]
+
+[project.scripts]
+lora-experiment-review = "lora_experiment_review.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lora_experiment_review"]
+namespaces = false
+
+[tool.setuptools.package-data]
+lora_experiment_review = ["data/A.jsonl", "data/B.jsonl", "data/contract.json", "data/fixture.json"]

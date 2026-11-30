@@ -2,15 +2,58 @@
 
 [![Package and scaffold](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
+[![Alpha.1 CLI](https://img.shields.io/badge/CLI-v0.4.0--alpha.1-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
 [![Release v0.3.0-beta.2](https://img.shields.io/badge/release-v0.3.0--beta.2-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
 
 [简体中文](README.zh-CN.md)
 
-Compare two LoRA or QLoRA runs in Codex using the records you already have. The skill checks actual training conditions and evaluation results, cites files, fields, update steps and sample IDs, and flags missing evidence. A review requires neither model weights nor a Python environment.
+**Use the Alpha.1 CLI first for deterministic checks of supported LoRA SFT evidence.** It compares two local Recorder captures against a contract and returns a compact receipt with source locations. Verification uses only Python's standard library and keeps evidence local. An optional Claim Checker Skill turns receipts into natural-language explanations.
+
+**The Beta.2 Skill remains available for read-only reviews of existing LoRA or QLoRA records in Codex**, including partial configurations, logs and evaluation results. It can identify evidence gaps and review task metrics. The Beta Skill runs without Python or model weights.
 
 **Equal supervised-token totals can hide different training updates.** In Case 02, both runs supervise five tokens and score 1/2 on the same two items. The per-update token counts change from **[2, 3]** to **[3, 2]**. [Case 02 input](examples/case-02.md)
 
-## Quickstart
+## Alpha.1 CLI quickstart
+
+These POSIX commands use Python 3.9 or later with venv and pip, plus curl and shasum. They download and verify the exact wheel, then install it in a fresh virtual environment. The checksum command selects the wheel's entry from a manifest that also covers the source distribution.
+
+```sh
+mkdir lora-alpha-demo
+cd lora-alpha-demo
+base=https://github.com/LI-ZONGRUI/lora-experiment-review/releases/download/v0.4.0-alpha.1
+wheel=lora_experiment_review-0.4.0a1-py3-none-any.whl
+curl -fL "$base/$wheel" -o "$wheel" &&
+curl -fL "$base/SHA256SUMS" -o SHA256SUMS &&
+awk -v wheel="$wheel" '$2 == wheel' SHA256SUMS | shasum -a 256 -c - &&
+python3 -m venv .venv &&
+.venv/bin/python -m pip install --no-index "$wheel" &&
+.venv/bin/lora-experiment-review example evidence &&
+.venv/bin/lora-experiment-review verify evidence/A.jsonl evidence/B.jsonl --contract evidence/contract.json
+```
+
+The synthetic example returns **REFUTED** at optimizer update 4. Sample `4` changes from label 7 to 11 at zero-based target position 3. In each file, line 12 records the target and line 13 records the committed update.
+
+```sh
+for trace in evidence/A.jsonl evidence/B.jsonl; do
+  printf '%s\n' "$trace"
+  sed -n '12,13p;13q' "$trace"
+done
+```
+
+| State | Meaning within the requested scope |
+| --- | --- |
+| `VERIFIED` | The available evidence supports every checked clause. |
+| `REFUTED` | A counterexample disproves at least one checked clause. |
+| `UNKNOWN` | Evidence is insufficient for a conclusion. |
+| `CONFLICT` | Relevant records disagree. |
+
+Exit `0` means the checker produced a usable verdict, including REFUTED, UNKNOWN or CONFLICT. Exit `2` indicates an input or command error, such as an unsupported format or missing file. Use `--details` for bounded witnesses. Ordinary Trainer summaries lack the effective loss-entry evidence needed by the CLI.
+
+**Support and privacy.** Standalone verification was tested on macOS arm64 with CPython 3.9.6 and 3.12.14. The optional Recorder was tested with GPT-2, PEFT LoRA, native loss and AdamW on a fresh single-process CPU run with float32 training and unpacked examples. The training extra pins the tested stack. Alpha CLI installation on Linux and Windows, AMP automatic skips, packing, distributed training, checkpoint resume and long-run performance remain unverified. Captures can contain target token IDs, sample IDs and positions. Review both captures and receipts before sharing them or giving them to an agent. [Alpha guide](alpha/README.md) · [Optional Skill](alpha/skills/claim-checker-review/SKILL.md) · [Alpha.1 Pre-release](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
+
+## Beta.2 Skill for existing records
+
+### Quickstart
 
 With Codex, Git, Node.js 22.20 or later, and curl available, create a fresh project. These commands install the pinned Beta into that project and download the synthetic Case 02 input from the same tag.
 
@@ -57,8 +100,9 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 
 ## Benchmark
 
+- **Historical CLI-first candidate.** In a four-session blind test of two synthetic cases with identical evidence, native Codex passed **15/16** assertions and the tool-assisted group passed **16/16**. Combined session time fell **22.9%**, uncached input fell **19.8%**, and output fell **30.5%**. Cached input rose **36.7%** and total input rose **24.2%**. These are earlier candidate results. They do not establish Alpha.1 agent performance, general cost savings or large-run performance. [Trial scope and release notes](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
 - **Release candidate.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
-- **Adaptive review experiment.** Native Codex, Beta.2, and the adaptive candidate each passed **8/8** assertions across two cases. Compared with Beta.2, the candidate used **19.1% fewer uncached input tokens** and **38.5% fewer output tokens**. The comparison showed no benefit sufficient to offset its extra token use over native Codex. Beta.2 remains the recommended release. [Full experiment report](evals/adaptive-review-results.md)
+- **Adaptive review experiment.** Native Codex, Beta.2, and the adaptive candidate each passed **8/8** assertions across two cases. Compared with Beta.2, the candidate used **19.1% fewer uncached input tokens** and **38.5% fewer output tokens**. The comparison showed no benefit sufficient to offset its extra token use over native Codex. Beta.2 remains the pinned release of that Skill. [Full experiment report](evals/adaptive-review-results.md)
 
 ## Resources
 
