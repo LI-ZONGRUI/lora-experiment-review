@@ -3,15 +3,27 @@
 [![Package and scaffold](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/LI-ZONGRUI/lora-experiment-review/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/github/license/LI-ZONGRUI/lora-experiment-review)](LICENSE)
 [![Alpha.1 CLI](https://img.shields.io/badge/CLI-v0.4.0--alpha.1-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
-[![Release v0.3.0-beta.2](https://img.shields.io/badge/release-v0.3.0--beta.2-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
+[![Beta.2 Skill](https://img.shields.io/badge/Skill-v0.3.0--beta.2-blue)](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.3.0-beta.2)
 
 [简体中文](README.zh-CN.md)
 
-**Use the Alpha.1 CLI first for deterministic checks of supported LoRA SFT evidence.** It compares two local Recorder captures against a contract and returns a compact receipt with source locations. Verification uses only Python's standard library and keeps evidence local. An optional Claim Checker Skill turns receipts into natural-language explanations.
+Did two LoRA SFT runs actually train on the same targets? Loss curves and total token counts can miss a label change inside a single optimizer update. LoRA Experiment Review lets you check a specific claim against what the training run recorded.
 
-**The Beta.2 Skill remains available for read-only reviews of existing LoRA or QLoRA records in Codex**, including partial configurations, logs and evaluation results. It can identify evidence gaps and review task metrics. The Beta Skill runs without Python or model weights.
+- **Recorder** captures effective supervision positions, target token IDs, loss denominators, and committed optimizer updates on the supported Hugging Face Trainer + PEFT LoRA path. [Recorder setup](alpha/README.md#record-a-peft-training-run)
+- **Checker and standalone CLI** compare two local Recorder JSONL files against a contract and cite the original records. Verification uses only the Python standard library and makes zero model calls. [Try the CLI](#alpha1-cli-quickstart)
+- **Optional Codex Skill** explains an Alpha CLI receipt. For read-only review of existing LoRA or QLoRA configs, logs, and evaluation results, use the separately released Beta.2 Skill. [Alpha Skill setup](alpha/README.md#optional-codex-skill) · [Beta.2 Quickstart](#beta2-skill-for-existing-records)
 
-**Equal supervised-token totals can hide different training updates.** In Case 02, both runs supervise five tokens and score 1/2 on the same two items. The per-update token counts change from **[2, 3]** to **[3, 2]**. [Case 02 input](examples/case-02.md)
+## A counterexample you can verify
+
+The bundled example uses evidence captured from two small CPU Trainer + PEFT runs with synthetic data. Its contract asks whether six conditions, including supervision labels, stayed the same over committed updates 1–4.
+
+| At committed update 4 | A | B |
+| --- | --- | --- |
+| Supervised token count | 5 | 5 |
+| Actual loss denominator | 5 | 5 |
+| Target token ID for sample `4` at zero-based position `3` | `7` | `11` |
+
+**`REFUTED` for `supervision_labels`.** The counts and positions match. The changed label supplies the counterexample. Each capture shows the label on line 12 and the committed update on line 13. [Contract](https://github.com/LI-ZONGRUI/lora-experiment-review/blob/v0.4.0-alpha.1/alpha/src/lora_experiment_review/data/contract.json) · [A records](https://github.com/LI-ZONGRUI/lora-experiment-review/blob/v0.4.0-alpha.1/alpha/src/lora_experiment_review/data/A.jsonl#L11-L13) · [B records](https://github.com/LI-ZONGRUI/lora-experiment-review/blob/v0.4.0-alpha.1/alpha/src/lora_experiment_review/data/B.jsonl#L11-L13) · [Release acceptance](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
 
 ## Alpha.1 CLI quickstart
 
@@ -31,7 +43,7 @@ python3 -m venv .venv &&
 .venv/bin/lora-experiment-review verify evidence/A.jsonl evidence/B.jsonl --contract evidence/contract.json
 ```
 
-The synthetic example returns **REFUTED** at optimizer update 4. Sample `4` changes from label 7 to 11 at zero-based target position 3. In each file, line 12 records the target and line 13 records the committed update.
+The final command prints a compact JSON receipt. Look for `state`, `counterexample`, and its `src` record locations. To inspect the label and the committed update directly, read those two lines in each local capture.
 
 ```sh
 for trace in evidence/A.jsonl evidence/B.jsonl; do
@@ -49,7 +61,9 @@ done
 
 Exit `0` means the checker produced a usable verdict, including REFUTED, UNKNOWN or CONFLICT. Exit `2` indicates an input or command error, such as an unsupported format or missing file. Use `--details` for bounded witnesses. Ordinary Trainer summaries lack the effective loss-entry evidence needed by the CLI.
 
-**Support and privacy.** Standalone verification was tested on macOS arm64 with CPython 3.9.6 and 3.12.14. The optional Recorder was tested with GPT-2, PEFT LoRA, native loss and AdamW on a fresh single-process CPU run with float32 training and unpacked examples. The training extra pins the tested stack. Alpha CLI installation on Linux and Windows, AMP automatic skips, packing, distributed training, checkpoint resume and long-run performance remain unverified. Captures can contain target token IDs, sample IDs and positions. Review both captures and receipts before sharing them or giving them to an agent. [Alpha guide](alpha/README.md) · [Optional Skill](alpha/skills/claim-checker-review/SKILL.md) · [Alpha.1 Pre-release](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
+For your own A/B check, pass two Recorder JSONL captures and a contract that names the conditions and committed update range you want to check. [Alpha CLI and Recorder guide](alpha/README.md)
+
+**Support and privacy.** Standalone verification was tested on macOS arm64 with CPython 3.9.6 and 3.12.14. The optional Recorder was tested with GPT-2, PEFT LoRA, native loss and AdamW on a fresh single-process CPU run with float32 training and unpacked examples. The training extra pins the tested stack. Linux and Windows CLI installation, other Recorder stacks including GPU, AMP automatic skips, packing, distributed training, checkpoint resume, and long-run performance remain unverified. Captures can contain target token IDs, sample IDs and positions. Review both captures and receipts before sharing them or giving them to an agent. [Alpha.1 Pre-release](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
 
 ## Beta.2 Skill for existing records
 
@@ -72,6 +86,8 @@ $lora-experiment-review Review A and B in input.md. Compare supervised tokens pe
 ```
 
 ### What to expect
+
+In Case 02, both runs supervise five tokens and score 1/2 on the same two items. Their per-update counts change from **[2, 3]** to **[3, 2]**. [Case 02 input](examples/case-02.md)
 
 | Part of the review | Case 02 findings |
 | --- | --- |
@@ -103,6 +119,10 @@ The response gives the experiment intent, then **Comparability**, **Actual diffe
 - **Historical CLI-first candidate.** In a four-session blind test of two synthetic cases with identical evidence, native Codex passed **15/16** assertions and the tool-assisted group passed **16/16**. Combined session time fell **22.9%**, uncached input fell **19.8%**, and output fell **30.5%**. Cached input rose **36.7%** and total input rose **24.2%**. These are earlier candidate results. They do not establish Alpha.1 agent performance, general cost savings or large-run performance. [Trial scope and release notes](https://github.com/LI-ZONGRUI/lora-experiment-review/releases/tag/v0.4.0-alpha.1)
 - **Release candidate.** All six matched RC comparisons tied, with 18/18 assertions per arm. With the skill, reported input tokens increased by **19.1%** and output tokens by **57.6%**. These two cases establish no general accuracy gain. The public-run example illustrates what can be concluded when step-level supervision and item-level scores are unavailable. [Benchmark and usage](evals/rc-results.md) · [Public-run evidence](examples/public-run/)
 - **Adaptive review experiment.** Native Codex, Beta.2, and the adaptive candidate each passed **8/8** assertions across two cases. Compared with Beta.2, the candidate used **19.1% fewer uncached input tokens** and **38.5% fewer output tokens**. The comparison showed no benefit sufficient to offset its extra token use over native Codex. Beta.2 remains the pinned release of that Skill. [Full experiment report](evals/adaptive-review-results.md)
+
+## Trial feedback
+
+Tried the example or your own A/B check? Share the verdict you could trace back to a record or the first step that blocked you. Use a short summary or a synthetic reproduction and keep raw captures, token IDs, and training data private. [Open the Alpha trial feedback form](https://github.com/LI-ZONGRUI/lora-experiment-review/issues/new?template=alpha-trial.md)
 
 ## Resources
 
